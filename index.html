@@ -716,6 +716,10 @@
     }
 
     @media print {
+      * {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
       body * { visibility: hidden !important; }
       #print-target, #print-target * { visibility: visible !important; }
       #print-target {
@@ -729,6 +733,11 @@
         border: none !important;
         box-shadow: none !important;
         background: #ffffff !important;
+      }
+      #prev-logo-slot, #prev-logo-slot svg {
+        display: block !important;
+        width: 56px !important;
+        height: 56px !important;
       }
       .no-print { display: none !important; }
     }
@@ -745,46 +754,38 @@
     <div class="auth-box">
       <div class="auth-logo-wrap" aria-label="DM Tech Solutions Emblem">
         <svg width="108" height="108" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <defs>
-            <clipPath id="authHexClip">
-              <polygon points="100,10 178,55 178,145 100,190 22,145 22,55" />
-            </clipPath>
-          </defs>
-          <polygon points="100,10 178,55 178,145 100,190 22,145 22,55" fill="#030712" />
-          <g clip-path="url(#authHexClip)">
-            <g stroke="#1d63b8" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M100 24 L158 58 L158 82" />
-              <path d="M100 24 L42 58 L42 82" />
-              <path d="M42 118 L42 142 L100 176 L158 142 L158 118" />
-              <path d="M55 66 L82 50 L118 50 L145 66" />
-              <path d="M55 134 L82 150 L118 150 L145 134" />
-              <path d="M74 64 L74 136" />
-              <path d="M90 56 L90 144" />
-              <path d="M110 56 L110 144" />
-              <path d="M126 64 L126 136" />
-              <path d="M34 86 L54 86 L64 76" />
-              <path d="M166 86 L146 86 L136 76" />
-              <path d="M34 114 L54 114 L64 124" />
-              <path d="M166 114 L146 114 L136 124" />
-            </g>
-            <g fill="#030712" stroke="#2563eb" stroke-width="2.4">
-              <circle cx="158" cy="82" r="3.5" />
-              <circle cx="42" cy="82" r="3.5" />
-              <circle cx="42" cy="118" r="3.5" />
-              <circle cx="158" cy="118" r="3.5" />
-              <circle cx="74" cy="64" r="3" />
-              <circle cx="126" cy="136" r="3" />
-              <circle cx="64" cy="76" r="3" />
-              <circle cx="136" cy="124" r="3" />
-            </g>
-            <polyline points="56,74 100,48 144,74" fill="none" stroke="#ffffff" stroke-width="8.5" stroke-linecap="square" />
-            <polyline points="56,126 100,152 144,126" fill="none" stroke="#ffffff" stroke-width="8.5" stroke-linecap="square" />
-            <g fill="#ffffff" stroke="#030712" stroke-width="2.5" stroke-linejoin="round">
-              <path d="M46 76 H76 C91 76 99 85 99 100 C99 115 91 124 76 124 H46 V76 Z M61 88 V112 H74 C81 112 85 108 85 100 C85 92 81 88 74 88 H61 Z" />
-              <path d="M103 124 V76 H118 L130 96 L142 76 H157 V124 H143 V96 L130 116 L117 96 V124 H103 Z" />
-            </g>
+          <polygon points="100,10 178,55 178,145 100,190 22,145 22,55" fill="#030712" stroke="#ffffff" stroke-width="9" stroke-linejoin="miter" />
+          <g stroke="#1d63b8" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M100 24 L158 58 L158 82" />
+            <path d="M100 24 L42 58 L42 82" />
+            <path d="M42 118 L42 142 L100 176 L158 142 L158 118" />
+            <path d="M55 66 L82 50 L118 50 L145 66" />
+            <path d="M55 134 L82 150 L118 150 L145 134" />
+            <path d="M74 64 L74 136" />
+            <path d="M90 56 L90 144" />
+            <path d="M110 56 L110 144" />
+            <path d="M126 64 L126 136" />
+            <path d="M34 86 L54 86 L64 76" />
+            <path d="M166 86 L146 86 L136 76" />
+            <path d="M34 114 L54 114 L64 124" />
+            <path d="M166 114 L146 114 L136 124" />
           </g>
-          <polygon points="100,10 178,55 178,145 100,190 22,145 22,55" fill="none" stroke="#ffffff" stroke-width="9" stroke-linejoin="miter" />
+          <g fill="#030712" stroke="#2563eb" stroke-width="2.4">
+            <circle cx="158" cy="82" r="3.5" />
+            <circle cx="42" cy="82" r="3.5" />
+            <circle cx="42" cy="118" r="3.5" />
+            <circle cx="158" cy="118" r="3.5" />
+            <circle cx="74" cy="64" r="3" />
+            <circle cx="126" cy="136" r="3" />
+            <circle cx="64" cy="76" r="3" />
+            <circle cx="136" cy="124" r="3" />
+          </g>
+          <polyline points="56,74 100,48 144,74" fill="none" stroke="#ffffff" stroke-width="8.5" stroke-linecap="square" />
+          <polyline points="56,126 100,152 144,126" fill="none" stroke="#ffffff" stroke-width="8.5" stroke-linecap="square" />
+          <g fill="#ffffff" stroke="#030712" stroke-width="2.5" stroke-linejoin="round">
+            <path d="M46 76 H76 C91 76 99 85 99 100 C99 115 91 124 76 124 H46 V76 Z M61 88 V112 H74 C81 112 85 108 85 100 C85 92 81 88 74 88 H61 Z" />
+            <path d="M103 124 V76 H118 L130 96 L142 76 H157 V124 H143 V96 L130 116 L117 96 V124 H103 Z" />
+          </g>
         </svg>
       </div>
 
@@ -805,7 +806,7 @@
             <input type="password" id="login-password" class="input" required autocomplete="current-password" placeholder="Enter your password" />
           </div>
           <div id="login-error" class="hidden" style="background: var(--danger-soft); color: var(--danger); padding: 10px 12px; border-radius: 8px; font-size: 12.5px; font-weight: 600;"></div>
-          <button type="submit" id="login-submit-btn" class="btn btn-primary" style="width: 100%; padding: 11px 16px;">Verify &amp; Open Workspace</button>
+          <button type="submit" id="login-submit-btn" class="btn btn-primary" style="width: 100%; padding: 11px 16px;">Verify & Open Workspace</button>
         </form>
 
         <!-- Sign Up Form -->
@@ -841,7 +842,7 @@
             <input type="text" id="signup-address" class="input" placeholder="No. 25, Galle Road, Colombo" />
           </div>
           <div id="signup-error" class="hidden" style="background: var(--danger-soft); color: var(--danger); padding: 10px 12px; border-radius: 8px; font-size: 12.5px; font-weight: 600;"></div>
-          <button type="submit" id="signup-submit-btn" class="btn btn-primary" style="width: 100%; padding: 11px 16px; margin-top: 4px;">Create Account &amp; Sync Drive</button>
+          <button type="submit" id="signup-submit-btn" class="btn btn-primary" style="width: 100%; padding: 11px 16px; margin-top: 4px;">Create Account & Sync Drive</button>
         </form>
       </div>
     </div>
@@ -871,7 +872,7 @@
       <nav class="sidebar-nav">
         <div class="nav-section-title">Accounting</div>
         <button type="button" class="nav-item active" data-tab="dashboard">
-          <span>Dashboard &amp; Profit</span>
+          <span>Dashboard & Profit</span>
         </button>
         <button type="button" class="nav-item" data-tab="invoices">
           <span>Invoices</span>
@@ -886,12 +887,12 @@
           <span id="badge-expenses" class="nav-count">0</span>
         </button>
 
-        <div class="nav-section-title">Directory &amp; Setup</div>
+        <div class="nav-section-title">Directory & Setup</div>
         <button type="button" class="nav-item" data-tab="directory">
-          <span>Catalog &amp; Clients</span>
+          <span>Catalog & Clients</span>
         </button>
         <button type="button" class="nav-item" data-tab="settings">
-          <span>Settings &amp; Data</span>
+          <span>Settings & Data</span>
         </button>
       </nav>
 
@@ -908,8 +909,8 @@
         <div style="display: flex; align-items: center; gap: 12px; min-width: 0;">
           <button type="button" id="mobile-open-sidebar" class="mobile-menu-btn btn btn-secondary btn-sm" aria-label="Open Menu">☰</button>
           <div style="min-width: 0;">
-            <h1 id="topbar-title" style="margin: 0; font-size: 18px; font-weight: 800; color: var(--text-primary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">Dashboard &amp; Profit</h1>
-            <p id="topbar-subtitle" style="margin: 0; font-size: 12px; color: var(--text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">Real-time revenue, expenses, net profit &amp; Google Drive cloud sync</p>
+            <h1 id="topbar-title" style="margin: 0; font-size: 18px; font-weight: 800; color: var(--text-primary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">Dashboard & Profit</h1>
+            <p id="topbar-subtitle" style="margin: 0; font-size: 12px; color: var(--text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">Real-time revenue, expenses, net profit & Google Drive cloud sync</p>
           </div>
         </div>
         <div style="display: flex; align-items: center; gap: 8px; flex-shrink: 0;">
@@ -1115,11 +1116,11 @@
                   <label class="label" for="exp-category">Category</label>
                   <select id="exp-category" class="input">
                     <option value="Hardware / Stock">Hardware / Stock</option>
-                    <option value="Rent & Utilities">Rent &amp; Utilities</option>
-                    <option value="Salaries & Wages">Salaries &amp; Wages</option>
-                    <option value="Marketing & Ads">Marketing &amp; Ads</option>
-                    <option value="Software & Cloud">Software &amp; Cloud</option>
-                    <option value="Transport & Logistics">Transport &amp; Logistics</option>
+                    <option value="Rent & Utilities">Rent & Utilities</option>
+                    <option value="Salaries & Wages">Salaries & Wages</option>
+                    <option value="Marketing & Ads">Marketing & Ads</option>
+                    <option value="Software & Cloud">Software & Cloud</option>
+                    <option value="Transport & Logistics">Transport & Logistics</option>
                     <option value="Other">Other</option>
                   </select>
                 </div>
@@ -1148,11 +1149,11 @@
                 <select id="exp-filter-category" class="input input-sm" style="width: auto;">
                   <option value="ALL">All Categories</option>
                   <option value="Hardware / Stock">Hardware / Stock</option>
-                  <option value="Rent & Utilities">Rent &amp; Utilities</option>
-                  <option value="Salaries & Wages">Salaries &amp; Wages</option>
-                  <option value="Marketing & Ads">Marketing &amp; Ads</option>
-                  <option value="Software & Cloud">Software &amp; Cloud</option>
-                  <option value="Transport & Logistics">Transport &amp; Logistics</option>
+                  <option value="Rent & Utilities">Rent & Utilities</option>
+                  <option value="Salaries & Wages">Salaries & Wages</option>
+                  <option value="Marketing & Ads">Marketing & Ads</option>
+                  <option value="Software & Cloud">Software & Cloud</option>
+                  <option value="Transport & Logistics">Transport & Logistics</option>
                   <option value="Other">Other</option>
                 </select>
                 <span id="expenses-filtered-badge" class="badge badge-neutral">Total: Rs. 0.00</span>
@@ -1185,8 +1186,8 @@
           <div class="grid-2">
             <div class="card" style="padding: 20px; display: flex; flex-direction: column; gap: 14px;">
               <div>
-                <h2 style="margin: 0; font-size: 15px; font-weight: 700;">Product &amp; Service Catalog</h2>
-                <p style="margin: 2px 0 0; font-size: 12px; color: var(--text-muted);">Quick-add items into Invoices &amp; Quotations</p>
+                <h2 style="margin: 0; font-size: 15px; font-weight: 700;">Product & Service Catalog</h2>
+                <p style="margin: 2px 0 0; font-size: 12px; color: var(--text-muted);">Quick-add items into Invoices & Quotations</p>
               </div>
               <form id="catalog-form" style="display: flex; flex-direction: column; gap: 10px;">
                 <div class="form-2col">
@@ -1271,7 +1272,7 @@
              ============================================================= -->
         <section id="tab-settings" class="hidden" style="display: flex; flex-direction: column; gap: 18px; max-width: 920px;">
           <div class="card" style="padding: 22px;">
-            <h2 style="margin: 0 0 4px; font-size: 16px; font-weight: 700;">DM Tech Solutions — Company, Currency &amp; PDF Theme</h2>
+            <h2 style="margin: 0 0 4px; font-size: 16px; font-weight: 700;">DM Tech Solutions — Company, Currency & PDF Theme</h2>
             <p style="margin: 0 0 18px; font-size: 12.5px; color: var(--text-muted);">Configure business details, currency symbol, and default printable document theme.</p>
 
             <form id="settings-form" style="display: flex; flex-direction: column; gap: 14px;">
@@ -1336,7 +1337,7 @@
               </div>
 
               <div>
-                <label class="label" for="set-notes">Payment Terms &amp; Bank Details</label>
+                <label class="label" for="set-notes">Payment Terms & Bank Details</label>
                 <textarea id="set-notes" class="input" rows="2"></textarea>
               </div>
 
@@ -1348,7 +1349,7 @@
 
           <div class="card" style="padding: 22px; display: flex; flex-direction: column; gap: 14px;">
             <div>
-              <h2 style="margin: 0; font-size: 15.5px; font-weight: 700;">Google Drive Cloud Sync &amp; JSON Backup</h2>
+              <h2 style="margin: 0; font-size: 15.5px; font-weight: 700;">Google Drive Cloud Sync & JSON Backup</h2>
               <p style="margin: 3px 0 0; font-size: 12.5px; color: var(--text-muted);">All records automatically sync to Google Drive (<code>DM_Tech_Cloud_DB</code>). You can also export or restore a local JSON snapshot.</p>
             </div>
 
@@ -1656,32 +1657,25 @@
         SGD: 'S$'
       };
 
+      // Clean SVG without clipPath so it renders reliably in Print / Save PDF
       const DM_HEX_LOGO_SVG = `
         <svg width="100%" height="100%" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <defs>
-            <clipPath id="dmAppHexClip">
-              <polygon points="100,10 178,55 178,145 100,190 22,145 22,55" />
-            </clipPath>
-          </defs>
-          <polygon points="100,10 178,55 178,145 100,190 22,145 22,55" fill="#030712" />
-          <g clip-path="url(#dmAppHexClip)">
-            <g stroke="#1d63b8" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M100 24 L158 58 L158 82" />
-              <path d="M100 24 L42 58 L42 82" />
-              <path d="M42 118 L42 142 L100 176 L158 142 L158 118" />
-              <path d="M74 64 L74 136" />
-              <path d="M90 56 L90 144" />
-              <path d="M110 56 L110 144" />
-              <path d="M126 64 L126 136" />
-            </g>
-            <polyline points="56,74 100,48 144,74" fill="none" stroke="#ffffff" stroke-width="8.5" stroke-linecap="square" />
-            <polyline points="56,126 100,152 144,126" fill="none" stroke="#ffffff" stroke-width="8.5" stroke-linecap="square" />
-            <g fill="#ffffff" stroke="#030712" stroke-width="2.5" stroke-linejoin="round">
-              <path d="M46 76 H76 C91 76 99 85 99 100 C99 115 91 124 76 124 H46 V76 Z M61 88 V112 H74 C81 112 85 108 85 100 C85 92 81 88 74 88 H61 Z" />
-              <path d="M103 124 V76 H118 L130 96 L142 76 H157 V124 H143 V96 L130 116 L117 96 V124 H103 Z" />
-            </g>
+          <polygon points="100,10 178,55 178,145 100,190 22,145 22,55" fill="#030712" stroke="#ffffff" stroke-width="9" stroke-linejoin="miter" />
+          <g stroke="#1d63b8" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M100 24 L158 58 L158 82" />
+            <path d="M100 24 L42 58 L42 82" />
+            <path d="M42 118 L42 142 L100 176 L158 142 L158 118" />
+            <path d="M74 64 L74 136" />
+            <path d="M90 56 L90 144" />
+            <path d="M110 56 L110 144" />
+            <path d="M126 64 L126 136" />
           </g>
-          <polygon points="100,10 178,55 178,145 100,190 22,145 22,55" fill="none" stroke="#ffffff" stroke-width="9" stroke-linejoin="miter" />
+          <polyline points="56,74 100,48 144,74" fill="none" stroke="#ffffff" stroke-width="8.5" stroke-linecap="square" />
+          <polyline points="56,126 100,152 144,126" fill="none" stroke="#ffffff" stroke-width="8.5" stroke-linecap="square" />
+          <g fill="#ffffff" stroke="#030712" stroke-width="2.5" stroke-linejoin="round">
+            <path d="M46 76 H76 C91 76 99 85 99 100 C99 115 91 124 76 124 H46 V76 Z M61 88 V112 H74 C81 112 85 108 85 100 C85 92 81 88 74 88 H61 Z" />
+            <path d="M103 124 V76 H118 L130 96 L142 76 H157 V124 H143 V96 L130 116 L117 96 V124 H103 Z" />
+          </g>
         </svg>
       `;
 
@@ -1699,6 +1693,13 @@
       // =====================================================================
       function todayISO() {
         return new Date().toISOString().split('T')[0];
+      }
+
+      function formatDisplayDate(isoStr) {
+        if (!isoStr) return '';
+        const parts = String(isoStr).split('-');
+        if (parts.length !== 3) return isoStr;
+        return `${parts[2]}-${parts[1]}-${parts[0]}`;
       }
 
       function addDaysISO(days) {
@@ -2040,7 +2041,6 @@
 
         try {
           const passwordHash = await sha256Hex(password);
-          // Strict server-side verification via Google Apps Script
           const res = await driveRequest({
             action: 'login',
             username: username,
@@ -2329,7 +2329,7 @@
               <td style="font-weight: 700; color: var(--accent); white-space: nowrap;">${inv.number}</td>
               <td>
                 <div style="font-weight: 600;">${inv.customerName}</div>
-                <div style="font-size: 11px; color: var(--text-muted);">${inv.date}</div>
+                <div style="font-size: 11px; color: var(--text-muted);">${formatDisplayDate(inv.date)}</div>
               </td>
               <td style="font-weight: 700; white-space: nowrap;">${formatMoney(inv.grandTotal)}</td>
               <td>
@@ -2354,7 +2354,7 @@
               <td style="font-weight: 700; color: var(--accent); white-space: nowrap;">${qt.number}</td>
               <td>
                 <div style="font-weight: 600;">${qt.customerName}</div>
-                <div style="font-size: 11px; color: var(--text-muted);">${qt.date}</div>
+                <div style="font-size: 11px; color: var(--text-muted);">${formatDisplayDate(qt.date)}</div>
               </td>
               <td style="font-weight: 700; white-space: nowrap;">${formatMoney(qt.grandTotal)}</td>
               <td style="text-align: right; white-space: nowrap;">
@@ -2401,8 +2401,8 @@
                 <div style="font-size: 11.5px; color: var(--text-muted);">${[inv.customerPhone, inv.customerEmail].filter(Boolean).join(' • ') || '—'}</div>
               </td>
               <td style="font-size: 12px; white-space: nowrap;">
-                <div>Issued: <strong>${inv.date}</strong></div>
-                <div style="color: var(--text-muted);">Due: ${inv.dueDate}</div>
+                <div>Issued: <strong>${formatDisplayDate(inv.date)}</strong></div>
+                <div style="color: var(--text-muted);">Due: ${formatDisplayDate(inv.dueDate)}</div>
               </td>
               <td style="white-space: nowrap;">
                 <div style="font-weight: 700;">${formatMoney(inv.grandTotal)}</div>
@@ -2448,8 +2448,8 @@
                 <div style="font-size: 11.5px; color: var(--text-muted);">${qt.customerPhone || '—'}</div>
               </td>
               <td style="font-size: 12px; white-space: nowrap;">
-                <div>Date: <strong>${qt.date}</strong></div>
-                <div style="color: var(--text-muted);">Valid: ${qt.dueDate}</div>
+                <div>Date: <strong>${formatDisplayDate(qt.date)}</strong></div>
+                <div style="color: var(--text-muted);">Valid: ${formatDisplayDate(qt.dueDate)}</div>
               </td>
               <td style="font-weight: 700; white-space: nowrap;">${formatMoney(qt.grandTotal)}</td>
               <td><span class="badge ${stClass}">${qt.status}</span></td>
@@ -2479,7 +2479,7 @@
 
         tbody.innerHTML = list.map(exp => `
           <tr>
-            <td style="font-size: 12px; color: var(--text-muted); white-space: nowrap;">${exp.date}</td>
+            <td style="font-size: 12px; color: var(--text-muted); white-space: nowrap;">${formatDisplayDate(exp.date)}</td>
             <td>
               <div style="font-weight: 600;">${exp.title}</div>
               ${exp.vendor ? `<div style="font-size: 11.5px; color: var(--text-muted);">Vendor: ${exp.vendor}</div>` : ''}
@@ -2781,9 +2781,11 @@
         document.getElementById('prev-cust-name').textContent = doc.customerName;
         document.getElementById('prev-cust-address').textContent = doc.customerAddress || '';
         document.getElementById('prev-cust-contact').textContent = [doc.customerPhone, doc.customerEmail].filter(Boolean).join(' • ');
-        document.getElementById('prev-date').textContent = doc.date;
+        
+        // Format dates as DD-MM-YYYY
+        document.getElementById('prev-date').textContent = formatDisplayDate(doc.date);
         document.getElementById('prev-due-caption').textContent = isInvoice ? 'Due Date:' : 'Valid Until:';
-        document.getElementById('prev-due-date').textContent = doc.dueDate;
+        document.getElementById('prev-due-date').textContent = formatDisplayDate(doc.dueDate);
 
         document.getElementById('prev-items-body').innerHTML = doc.items.map((it, idx) => `
           <tr>
@@ -2942,7 +2944,7 @@
         const rows = [['Date', 'Title', 'Category', 'Method', 'Vendor', 'Amount (' + getCurrencyCode() + ')']];
         state.expenses.forEach(exp => {
           rows.push([
-            exp.date,
+            formatDisplayDate(exp.date),
             '"' + String(exp.title || '').replace(/"/g, '""') + '"',
             '"' + String(exp.category || '').replace(/"/g, '""') + '"',
             '"' + String(exp.method || '').replace(/"/g, '""') + '"',
