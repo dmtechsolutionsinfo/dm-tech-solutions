@@ -154,7 +154,7 @@
     }
 
     .btn-soft-primary:hover {
-      background: #dbeafe;
+      filter: brightness(0.96);
     }
 
     .btn-success {
@@ -304,7 +304,7 @@
     }
 
     .sidebar {
-      width: 256px;
+      width: 260px;
       flex-shrink: 0;
       background: var(--bg-sidebar);
       color: #cbd5e1;
@@ -587,7 +587,7 @@
     }
 
     /* =====================================================================
-       INVOICE / QUOTATION A4 PRINT THEMES (4 SWITCHABLE THEMES)
+       INVOICE / QUOTATION A4 PRINT THEMES (EXACT BLUE DESIGN + RED THEME)
        ===================================================================== */
     .a4-sheet {
       width: 100%;
@@ -600,6 +600,7 @@
       margin: 0 auto;
     }
 
+    /* 1. Classic Royal Blue (Original Blue Design) */
     .theme-royal .doc-banner {
       border-bottom: 3px solid #1d4ed8;
       padding-bottom: 20px;
@@ -616,6 +617,24 @@
       color: #1d4ed8;
     }
 
+    /* 2. Crimson Red (Exact Same Layout & Structure as Blue, in Rich Red) */
+    .theme-crimson .doc-banner {
+      border-bottom: 3px solid #dc2626;
+      padding-bottom: 20px;
+    }
+    .theme-crimson .doc-title {
+      color: #dc2626;
+    }
+    .theme-crimson .doc-table thead th {
+      background: #991b1b;
+      color: #ffffff;
+    }
+    .theme-crimson .doc-total-box {
+      border-top: 2px solid #dc2626;
+      color: #dc2626;
+    }
+
+    /* 3. Executive Midnight Dark */
     .theme-midnight .doc-banner {
       background: #0f172a;
       color: #ffffff;
@@ -638,6 +657,7 @@
       color: #0f172a;
     }
 
+    /* 4. Modern Emerald Minimal */
     .theme-emerald .doc-banner {
       border-left: 5px solid #059669;
       padding-left: 18px;
@@ -658,6 +678,7 @@
       color: #059669;
     }
 
+    /* 5. Compact Technical Grid */
     .theme-grid .doc-banner {
       border: 1.5px solid #334155;
       padding: 18px;
@@ -872,27 +893,31 @@
       <nav class="sidebar-nav">
         <div class="nav-section-title">Accounting</div>
         <button type="button" class="nav-item active" data-tab="dashboard">
-          <span>Dashboard & Profit</span>
+          <span id="nav-label-dashboard">Dashboard & Profit</span>
         </button>
         <button type="button" class="nav-item" data-tab="invoices">
-          <span>Invoices</span>
+          <span id="nav-label-invoices">Invoices</span>
           <span id="badge-invoices" class="nav-count">0</span>
         </button>
         <button type="button" class="nav-item" data-tab="quotations">
-          <span>Quotations</span>
+          <span id="nav-label-quotations">Quotations</span>
           <span id="badge-quotations" class="nav-count">0</span>
         </button>
+        <button type="button" class="nav-item" data-tab="items">
+          <span id="nav-label-items">Items & Prices</span>
+          <span id="badge-items" class="nav-count">0</span>
+        </button>
         <button type="button" class="nav-item" data-tab="expenses">
-          <span>Expenses</span>
+          <span id="nav-label-expenses">Expenses</span>
           <span id="badge-expenses" class="nav-count">0</span>
         </button>
 
         <div class="nav-section-title">Directory & Setup</div>
         <button type="button" class="nav-item" data-tab="directory">
-          <span>Catalog & Clients</span>
+          <span id="nav-label-directory">Catalog & Clients</span>
         </button>
         <button type="button" class="nav-item" data-tab="settings">
-          <span>Settings & Data</span>
+          <span id="nav-label-settings">Settings & Data</span>
         </button>
       </nav>
 
@@ -1091,7 +1116,67 @@
         </section>
 
         <!-- =============================================================
-             TAB 4: EXPENSES TRACKER
+             TAB 4: SEPARATE SAVED ITEMS & PRICES VIEW (ADD / EDIT / DELETE)
+             ============================================================= -->
+        <section id="tab-items" class="hidden" style="display: flex; flex-direction: column; gap: 18px;">
+          <div class="card" style="padding: 20px;">
+            <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 14px;">
+              <div>
+                <h2 style="margin: 0; font-size: 16px; font-weight: 700;">Saved Items, Units & Prices</h2>
+                <p style="margin: 2px 0 0; font-size: 12px; color: var(--text-muted);">Items entered during Quotation or Invoice creation automatically save here. Edit or add items anytime.</p>
+              </div>
+              <input type="text" id="items-page-search" class="input input-sm" style="max-width: 260px;" placeholder="Search item, SKU or unit..." />
+            </div>
+
+            <form id="items-page-form" style="display: flex; flex-direction: column; gap: 12px; background: #f8fafc; padding: 14px; border-radius: 12px; border: 1px solid var(--border-light);">
+              <input type="hidden" id="item-edit-id" value="" />
+              <div class="form-3col">
+                <div>
+                  <label class="label" for="item-page-sku">SKU / Code</label>
+                  <input type="text" id="item-page-sku" class="input input-sm" placeholder="e.g. CBL-CAT6" />
+                </div>
+                <div>
+                  <label class="label" for="item-page-desc">Item / Service Name *</label>
+                  <input type="text" id="item-page-desc" class="input input-sm" required placeholder="e.g. CAT6 Cable / Aluminium Profile" />
+                </div>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px;">
+                  <div>
+                    <label class="label" for="item-page-unit">Unit</label>
+                    <select id="item-page-unit" class="input input-sm"></select>
+                  </div>
+                  <div>
+                    <label class="label" for="item-page-price">Unit Price *</label>
+                    <input type="number" id="item-page-price" class="input input-sm" required min="0" step="0.01" placeholder="0.00" />
+                  </div>
+                </div>
+              </div>
+              <div style="display: flex; justify-content: flex-end; gap: 8px;">
+                <button type="button" id="item-page-cancel-edit" class="btn btn-secondary btn-sm hidden">Cancel Edit</button>
+                <button type="submit" id="item-page-submit-btn" class="btn btn-primary btn-sm">+ Save Item & Price</button>
+              </div>
+            </form>
+          </div>
+
+          <div class="card" style="overflow: hidden;">
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>SKU</th>
+                    <th>Item / Service Description</th>
+                    <th>Unit</th>
+                    <th style="text-align: right;">Saved Price</th>
+                    <th style="text-align: right;">Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="items-page-table-body"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- =============================================================
+             TAB 5: EXPENSES TRACKER
              ============================================================= -->
         <section id="tab-expenses" class="hidden" style="display: flex; flex-direction: column; gap: 18px;">
           <div class="card" style="padding: 20px;">
@@ -1180,7 +1265,7 @@
         </section>
 
         <!-- =============================================================
-             TAB 5: CATALOG & CLIENTS DIRECTORY
+             TAB 6: CATALOG & CLIENTS DIRECTORY
              ============================================================= -->
         <section id="tab-directory" class="hidden" style="display: flex; flex-direction: column; gap: 18px;">
           <div class="grid-2">
@@ -1190,10 +1275,14 @@
                 <p style="margin: 2px 0 0; font-size: 12px; color: var(--text-muted);">Quick-add items into Invoices & Quotations</p>
               </div>
               <form id="catalog-form" style="display: flex; flex-direction: column; gap: 10px;">
-                <div class="form-2col">
+                <div class="form-3col">
                   <div>
                     <label class="label" for="cat-sku">SKU / Part No</label>
                     <input type="text" id="cat-sku" class="input input-sm" placeholder="e.g. LNV-X1" />
+                  </div>
+                  <div>
+                    <label class="label" for="cat-unit">Unit</label>
+                    <select id="cat-unit" class="input input-sm"></select>
                   </div>
                   <div>
                     <label class="label" for="cat-price">Unit Price *</label>
@@ -1213,6 +1302,7 @@
                     <tr>
                       <th>SKU</th>
                       <th>Item</th>
+                      <th>Unit</th>
                       <th>Price</th>
                       <th style="text-align: right;">Del</th>
                     </tr>
@@ -1268,12 +1358,12 @@
         </section>
 
         <!-- =============================================================
-             TAB 6: SETTINGS, CURRENCY, THEMES, GOOGLE DRIVE & RESET
+             TAB 7: SETTINGS, CUSTOMIZATION, THEMES, DRIVE & RESET
              ============================================================= -->
-        <section id="tab-settings" class="hidden" style="display: flex; flex-direction: column; gap: 18px; max-width: 920px;">
+        <section id="tab-settings" class="hidden" style="display: flex; flex-direction: column; gap: 18px; max-width: 960px;">
           <div class="card" style="padding: 22px;">
             <h2 style="margin: 0 0 4px; font-size: 16px; font-weight: 700;">DM Tech Solutions — Company, Currency & PDF Theme</h2>
-            <p style="margin: 0 0 18px; font-size: 12.5px; color: var(--text-muted);">Configure business details, currency symbol, and default printable document theme.</p>
+            <p style="margin: 0 0 18px; font-size: 12.5px; color: var(--text-muted);">Configure business details, currency symbol, and default printable document theme (including Blue & Red).</p>
 
             <form id="settings-form" style="display: flex; flex-direction: column; gap: 14px;">
               <div class="form-2col">
@@ -1305,6 +1395,7 @@
                   <label class="label" for="set-pdf-theme">Invoice / Quotation PDF Theme</label>
                   <select id="set-pdf-theme" class="input">
                     <option value="theme-royal">Classic Royal Blue</option>
+                    <option value="theme-crimson">Classic Crimson Red (Same Blue Layout)</option>
                     <option value="theme-midnight">Executive Midnight Dark</option>
                     <option value="theme-emerald">Modern Emerald Minimal</option>
                     <option value="theme-grid">Compact Technical Grid</option>
@@ -1339,6 +1430,44 @@
               <div>
                 <label class="label" for="set-notes">Payment Terms & Bank Details</label>
                 <textarea id="set-notes" class="input" rows="2"></textarea>
+              </div>
+
+              <hr style="border: none; border-top: 1px solid var(--border-light); margin: 4px 0;" />
+
+              <div>
+                <h3 style="margin: 0 0 10px; font-size: 14px; font-weight: 700;">App & Unit Customization</h3>
+                <div class="form-3col">
+                  <div>
+                    <label class="label" for="set-default-unit">Default Unit (m, cm, pcs...)</label>
+                    <select id="set-default-unit" class="input"></select>
+                  </div>
+                  <div>
+                    <label class="label" for="set-auto-save-items">Auto-Save Items & Prices</label>
+                    <select id="set-auto-save-items" class="input">
+                      <option value="true">Enabled (Auto-save in Quote/Invoice)</option>
+                      <option value="false">Disabled (Manual only)</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label class="label" for="set-custom-units">Available Units (comma separated)</label>
+                    <input type="text" id="set-custom-units" class="input" placeholder="pcs, m, cm, ft, kg, hrs, set, box" />
+                  </div>
+                </div>
+              </div>
+
+              <div class="form-3col">
+                <div>
+                  <label class="label" for="set-nav-invoices">Invoices Menu Label</label>
+                  <input type="text" id="set-nav-invoices" class="input input-sm" />
+                </div>
+                <div>
+                  <label class="label" for="set-nav-quotations">Quotations Menu Label</label>
+                  <input type="text" id="set-nav-quotations" class="input input-sm" />
+                </div>
+                <div>
+                  <label class="label" for="set-nav-items">Saved Items Menu Label</label>
+                  <input type="text" id="set-nav-items" class="input input-sm" />
+                </div>
               </div>
 
               <div style="display: flex; justify-content: flex-end;">
@@ -1380,7 +1509,7 @@
        3. CREATE / EDIT INVOICE OR QUOTATION MODAL
        ===================================================================== -->
   <div id="doc-modal" class="modal-backdrop hidden">
-    <div class="modal-panel" style="max-width: 860px;">
+    <div class="modal-panel" style="max-width: 920px;">
       <div class="modal-header">
         <div>
           <h3 id="doc-modal-title" style="margin: 0; font-size: 16px; font-weight: 800;">Create Invoice</h3>
@@ -1452,22 +1581,23 @@
 
         <div>
           <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px;">
-            <span style="font-size: 12px; font-weight: 700; text-transform: uppercase; color: var(--text-secondary);">Line Items</span>
+            <span style="font-size: 12px; font-weight: 700; text-transform: uppercase; color: var(--text-secondary);">Line Items (Auto-saves Item & Price)</span>
             <div style="display: flex; flex-wrap: wrap; gap: 8px;">
-              <select id="doc-catalog-picker" class="input input-sm" style="max-width: 220px;">
-                <option value="">+ Quick-add from catalog...</option>
+              <select id="doc-catalog-picker" class="input input-sm" style="max-width: 240px;">
+                <option value="">+ Quick-add from saved items...</option>
               </select>
               <button type="button" id="add-line-item-btn" class="btn btn-soft-primary btn-sm">+ Add Row</button>
             </div>
           </div>
 
           <div class="table-wrap" style="border: 1px solid var(--border-light); border-radius: 10px;">
-            <table style="min-width: 580px;">
+            <table style="min-width: 680px;">
               <thead>
                 <tr>
-                  <th style="width: 115px;">SKU</th>
+                  <th style="width: 105px;">SKU</th>
                   <th>Description</th>
                   <th style="width: 80px;">Qty</th>
+                  <th style="width: 95px;">Unit</th>
                   <th style="width: 125px;">Unit Price</th>
                   <th style="width: 125px; text-align: right;">Total</th>
                   <th style="width: 44px;"></th>
@@ -1519,7 +1649,7 @@
   </div>
 
   <!-- =====================================================================
-       4. A4 PRINTABLE PREVIEW MODAL (4 THEMES + PRINT / PDF)
+       4. A4 PRINTABLE PREVIEW MODAL (BLUE, RED & OTHER THEMES + PRINT / PDF)
        ===================================================================== -->
   <div id="preview-modal" class="modal-backdrop hidden">
     <div class="modal-panel" style="max-width: 920px; background: #e2e8f0;">
@@ -1528,6 +1658,7 @@
           <span id="preview-modal-title" style="font-weight: 700; font-size: 14px;">Document Preview</span>
           <select id="preview-theme-select" class="input input-sm" style="width: auto; background: #1e293b; color: #ffffff; border-color: #334155;">
             <option value="theme-royal">Theme: Classic Royal Blue</option>
+            <option value="theme-crimson">Theme: Classic Crimson Red (Same Blue Layout)</option>
             <option value="theme-midnight">Theme: Executive Midnight Dark</option>
             <option value="theme-emerald">Theme: Modern Emerald Minimal</option>
             <option value="theme-grid">Theme: Compact Technical Grid</option>
@@ -1577,7 +1708,7 @@
                   <th style="width: 44px;">#</th>
                   <th style="width: 105px;">SKU</th>
                   <th>Description</th>
-                  <th style="width: 65px; text-align: center;">Qty</th>
+                  <th style="width: 90px; text-align: center;">Qty / Unit</th>
                   <th style="width: 125px; text-align: right;">Unit Price</th>
                   <th style="width: 130px; text-align: right;">Amount</th>
                 </tr>
@@ -1643,8 +1774,8 @@
       // =====================================================================
       const DRIVE_API_URL = 'https://script.google.com/macros/s/AKfycbwRqlJUHv5_F-GIMX0z6LZAL2qX9QrD4M6NBcCKQWJMiB4ujpk5R7u7HaUuNkbeTb2O/exec';
 
-      const CACHE_KEY = 'dm_tech_drive_cache_v3';
-      const SESSION_KEY = 'dm_tech_verified_session_v3';
+      const CACHE_KEY = 'dm_tech_drive_cache_v4';
+      const SESSION_KEY = 'dm_tech_verified_session_v4';
 
       const CURRENCY_SYMBOLS = {
         LKR: 'Rs. ',
@@ -1656,6 +1787,8 @@
         AUD: 'A$',
         SGD: 'S$'
       };
+
+      const DEFAULT_UNITS = ['pcs', 'm', 'cm', 'mm', 'ft', 'in', 'kg', 'g', 'hrs', 'set', 'box', 'roll'];
 
       // Clean SVG without clipPath so it renders reliably in Print / Save PDF
       const DM_HEX_LOGO_SVG = `
@@ -1728,6 +1861,31 @@
         return (val < 0 ? '-' : '') + symbol + formatted;
       }
 
+      function getAvailableUnits() {
+        const custom = state && state.profile && state.profile.customUnits;
+        if (Array.isArray(custom) && custom.length > 0) {
+          return custom.map(u => String(u).trim()).filter(Boolean);
+        }
+        return DEFAULT_UNITS.slice();
+      }
+
+      function getDefaultUnit() {
+        const units = getAvailableUnits();
+        const pref = state && state.profile && state.profile.defaultUnit;
+        if (pref && units.includes(pref)) return pref;
+        return units[0] || 'pcs';
+      }
+
+      function buildUnitOptionsHtml(selectedUnit) {
+        const units = getAvailableUnits();
+        const chosen = selectedUnit && units.includes(selectedUnit) ? selectedUnit : getDefaultUnit();
+        const set = new Set(units);
+        if (selectedUnit && !set.has(String(selectedUnit).trim()) && String(selectedUnit).trim()) {
+          set.add(String(selectedUnit).trim());
+        }
+        return Array.from(set).map(u => `<option value="${u}"${u === chosen ? ' selected' : ''}>${u}</option>`).join('');
+      }
+
       async function sha256Hex(plainText) {
         if (window.crypto && window.crypto.subtle) {
           const buf = new TextEncoder().encode(plainText);
@@ -1736,7 +1894,6 @@
             .map(b => b.toString(16).padStart(2, '0'))
             .join('');
         }
-        // Fallback hash if non-HTTPS local file
         let h = 2166136261;
         for (let i = 0; i < plainText.length; i++) {
           h ^= plainText.charCodeAt(i);
@@ -1806,6 +1963,12 @@
           currency: 'LKR',
           pdfTheme: 'theme-royal',
           defaultTax: 0,
+          defaultUnit: 'pcs',
+          autoSaveItems: true,
+          customUnits: DEFAULT_UNITS.slice(),
+          navInvoicesLabel: 'Invoices',
+          navQuotationsLabel: 'Quotations',
+          navItemsLabel: 'Items & Prices',
           footerNote: 'Thank you for choosing DM Tech Solutions.'
         }, profileOverrides || {});
 
@@ -1816,8 +1979,9 @@
           quotations: [],
           expenses: [],
           catalog: [
-            { id: 'cat_1', sku: 'LNV-TP14', description: 'Lenovo ThinkPad 14" Business Laptop', price: 325000 },
-            { id: 'cat_2', sku: 'SVC-NET', description: 'Office Network & Wi-Fi Setup Service', price: 45000 }
+            { id: 'cat_1', sku: 'LNV-TP14', description: 'Lenovo ThinkPad 14" Business Laptop', unit: 'pcs', price: 325000 },
+            { id: 'cat_2', sku: 'CBL-CAT6', description: 'CAT6 Network Cable Run', unit: 'm', price: 350 },
+            { id: 'cat_3', sku: 'SVC-NET', description: 'Office Network & Wi-Fi Setup Service', unit: 'set', price: 45000 }
           ],
           clients: [
             { id: 'cli_1', name: 'Apex Logistics (Pvt) Ltd', phone: '+94 11 234 5678', email: 'billing@apexlogistics.lk', address: 'Colombo 01' }
@@ -1832,6 +1996,10 @@
         const src = rawWs && typeof rawWs === 'object' ? rawWs : {};
         const mergedProfile = Object.assign({}, base.profile, src.profile || {});
         if (!mergedProfile.businessName) mergedProfile.businessName = 'DM Tech Solutions';
+        if (!Array.isArray(mergedProfile.customUnits) || mergedProfile.customUnits.length === 0) {
+          mergedProfile.customUnits = DEFAULT_UNITS.slice();
+        }
+        mergedProfile.autoSaveItems = mergedProfile.autoSaveItems !== false;
 
         const invoices = Array.isArray(src.invoices) ? src.invoices.map((inv, idx) => {
           const items = Array.isArray(inv.items) ? inv.items.map(it => {
@@ -1841,6 +2009,7 @@
               sku: String(it.sku || ''),
               description: String(it.description || 'Item'),
               qty: qty,
+              unit: String(it.unit || mergedProfile.defaultUnit || 'pcs'),
               price: price,
               total: num(it.total, qty * price)
             };
@@ -1883,6 +2052,7 @@
               sku: String(it.sku || ''),
               description: String(it.description || 'Item'),
               qty: qty,
+              unit: String(it.unit || mergedProfile.defaultUnit || 'pcs'),
               price: price,
               total: num(it.total, qty * price)
             };
@@ -1925,13 +2095,21 @@
           vendor: String(exp.vendor || '')
         })) : [];
 
+        const catalog = Array.isArray(src.catalog) ? src.catalog.map((it, idx) => ({
+          id: String(it.id || ('cat_' + idx + '_' + Date.now())),
+          sku: String(it.sku || ''),
+          description: String(it.description || 'Item'),
+          unit: String(it.unit || mergedProfile.defaultUnit || 'pcs'),
+          price: num(it.price, 0)
+        })) : base.catalog;
+
         return {
           username: username,
           profile: mergedProfile,
           invoices: invoices,
           quotations: quotations,
           expenses: expenses,
-          catalog: Array.isArray(src.catalog) ? src.catalog : base.catalog,
+          catalog: catalog,
           clients: Array.isArray(src.clients) ? src.clients : base.clients,
           nextInvoiceSeq: Math.max(num(src.nextInvoiceSeq, 1001), 1001),
           nextQuoteSeq: Math.max(num(src.nextQuoteSeq, 5001), 5001)
@@ -1995,6 +2173,38 @@
       }
 
       // =====================================================================
+      // AUTO-SAVE ITEM & PRICE HELPER
+      // =====================================================================
+      function autoSaveLineItemToCatalog(sku, description, unit, price) {
+        if (!state || !state.profile || state.profile.autoSaveItems === false) return;
+        const cleanDesc = String(description || '').trim();
+        const cleanSku = String(sku || '').trim();
+        const cleanUnit = String(unit || getDefaultUnit()).trim() || 'pcs';
+        const cleanPrice = num(price, 0);
+        if (!cleanDesc || cleanPrice <= 0) return;
+
+        const existingIdx = state.catalog.findIndex(item => {
+          const sameDesc = item.description.trim().toLowerCase() === cleanDesc.toLowerCase();
+          const sameSku = cleanSku && item.sku && item.sku.trim().toLowerCase() === cleanSku.toLowerCase();
+          return sameDesc || sameSku;
+        });
+
+        if (existingIdx !== -1) {
+          state.catalog[existingIdx].price = cleanPrice;
+          state.catalog[existingIdx].unit = cleanUnit;
+          if (cleanSku) state.catalog[existingIdx].sku = cleanSku;
+        } else {
+          state.catalog.unshift({
+            id: 'cat_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+            sku: cleanSku,
+            description: cleanDesc,
+            unit: cleanUnit,
+            price: cleanPrice
+          });
+        }
+      }
+
+      // =====================================================================
       // USERNAME AUTHENTICATION HANDLERS
       // =====================================================================
       function switchAuthMode(mode) {
@@ -2022,6 +2232,7 @@
         document.getElementById('exp-date').value = todayISO();
 
         populateSettingsForm();
+        refreshUnitSelects();
         switchMainTab('dashboard');
         renderAll();
         setSyncStatus('Drive Connected', false);
@@ -2124,6 +2335,7 @@
         dashboard: ['Dashboard & Profit', 'Real-time revenue, expenses, net profit & Google Drive cloud sync'],
         invoices: ['Invoices', 'Create invoices, mark paid/unpaid, and export A4 PDFs'],
         quotations: ['Quotations', 'Create quotations and convert accepted quotes to invoices'],
+        items: ['Items & Prices', 'View, add, edit and delete auto-saved items, units (m, cm...) & prices'],
         expenses: ['Expenses', 'Track business spending and recalculate net profit'],
         directory: ['Catalog & Clients', 'Saved IT items/services and client contact directory'],
         settings: ['Settings & Data', 'Business profile, currency, PDF theme, Drive sync & reset']
@@ -2145,7 +2357,13 @@
           btn.classList.toggle('active', btn.getAttribute('data-tab') === validTab);
         });
 
-        document.getElementById('topbar-title').textContent = TAB_META[validTab][0];
+        const titleMap = {
+          invoices: (state && state.profile && state.profile.navInvoicesLabel) || 'Invoices',
+          quotations: (state && state.profile && state.profile.navQuotationsLabel) || 'Quotations',
+          items: (state && state.profile && state.profile.navItemsLabel) || 'Items & Prices'
+        };
+
+        document.getElementById('topbar-title').textContent = titleMap[validTab] || TAB_META[validTab][0];
         document.getElementById('topbar-subtitle').textContent = TAB_META[validTab][1];
         setMobileSidebar(false);
         renderAll();
@@ -2202,6 +2420,10 @@
         document.getElementById('sidebar-owner-sub').textContent = state.profile.ownerName || state.profile.businessName;
         document.getElementById('sidebar-user-email').textContent = 'Username: ' + activeUsername;
 
+        document.getElementById('nav-label-invoices').textContent = state.profile.navInvoicesLabel || 'Invoices';
+        document.getElementById('nav-label-quotations').textContent = state.profile.navQuotationsLabel || 'Quotations';
+        document.getElementById('nav-label-items').textContent = state.profile.navItemsLabel || 'Items & Prices';
+
         const bizName = state.profile.businessName || 'DM Tech Solutions';
         const titleEl = document.getElementById('sidebar-biz-title');
         if (bizName.trim().toLowerCase() === 'dm tech solutions') {
@@ -2212,6 +2434,7 @@
 
         document.getElementById('badge-invoices').textContent = String(state.invoices.length);
         document.getElementById('badge-quotations').textContent = String(state.quotations.length);
+        document.getElementById('badge-items').textContent = String(state.catalog.length);
         document.getElementById('badge-expenses').textContent = String(state.expenses.length);
       }
 
@@ -2464,6 +2687,59 @@
         }).join('');
       }
 
+      function renderSeparateItemsTab() {
+        const search = (document.getElementById('items-page-search').value || '').trim().toLowerCase();
+        const tbody = document.getElementById('items-page-table-body');
+
+        const filtered = state.catalog.filter(item => {
+          return !search ||
+            String(item.sku || '').toLowerCase().includes(search) ||
+            String(item.description || '').toLowerCase().includes(search) ||
+            String(item.unit || '').toLowerCase().includes(search);
+        });
+
+        if (!filtered.length) {
+          tbody.innerHTML = '<tr><td colspan="5" style="text-align: center; color: var(--text-muted); padding: 28px;">No saved items or prices match your search.</td></tr>';
+          return;
+        }
+
+        tbody.innerHTML = filtered.map(item => `
+          <tr>
+            <td style="font-family: monospace; font-size: 12px;">${item.sku || '—'}</td>
+            <td style="font-weight: 700;">${item.description}</td>
+            <td><span class="badge badge-info">${item.unit || 'pcs'}</span></td>
+            <td style="text-align: right; font-weight: 700; white-space: nowrap;">${formatMoney(item.price)}</td>
+            <td style="text-align: right; white-space: nowrap;">
+              <button type="button" class="btn btn-secondary btn-sm js-edit-catalog-item" data-id="${item.id}">Edit</button>
+              <button type="button" class="btn btn-soft-danger btn-sm js-delete-catalog" data-id="${item.id}">Delete</button>
+            </td>
+          </tr>
+        `).join('');
+      }
+
+      function startEditCatalogItem(itemId) {
+        const found = state.catalog.find(c => c.id === itemId);
+        if (!found) return;
+        document.getElementById('item-edit-id').value = found.id;
+        document.getElementById('item-page-sku').value = found.sku || '';
+        document.getElementById('item-page-desc').value = found.description || '';
+        document.getElementById('item-page-unit').innerHTML = buildUnitOptionsHtml(found.unit || 'pcs');
+        document.getElementById('item-page-price').value = num(found.price, 0);
+        document.getElementById('item-page-submit-btn').textContent = 'Update Item & Price';
+        document.getElementById('item-page-cancel-edit').classList.remove('hidden');
+        document.getElementById('item-page-desc').focus();
+      }
+
+      function cancelEditCatalogItem() {
+        document.getElementById('item-edit-id').value = '';
+        document.getElementById('item-page-sku').value = '';
+        document.getElementById('item-page-desc').value = '';
+        document.getElementById('item-page-unit').innerHTML = buildUnitOptionsHtml(getDefaultUnit());
+        document.getElementById('item-page-price').value = '';
+        document.getElementById('item-page-submit-btn').textContent = '+ Save Item & Price';
+        document.getElementById('item-page-cancel-edit').classList.add('hidden');
+      }
+
       function renderExpensesTab() {
         const filterCat = document.getElementById('exp-filter-category').value;
         const tbody = document.getElementById('expenses-table-body');
@@ -2497,12 +2773,13 @@
       function renderDirectoryTab() {
         const catBody = document.getElementById('catalog-table-body');
         if (!state.catalog.length) {
-          catBody.innerHTML = '<tr><td colspan="4" style="text-align: center; color: var(--text-muted); padding: 18px;">No catalog items.</td></tr>';
+          catBody.innerHTML = '<tr><td colspan="5" style="text-align: center; color: var(--text-muted); padding: 18px;">No catalog items.</td></tr>';
         } else {
           catBody.innerHTML = state.catalog.map(item => `
             <tr>
               <td style="font-family: monospace; font-size: 12px;">${item.sku || '—'}</td>
               <td style="font-weight: 600;">${item.description}</td>
+              <td><span class="badge badge-neutral">${item.unit || 'pcs'}</span></td>
               <td style="font-weight: 700; white-space: nowrap;">${formatMoney(item.price)}</td>
               <td style="text-align: right;">
                 <button type="button" class="btn btn-soft-danger btn-sm js-delete-catalog" data-id="${item.id}">✕</button>
@@ -2536,6 +2813,7 @@
         renderDashboard();
         renderInvoicesTab();
         renderQuotationsTab();
+        renderSeparateItemsTab();
         renderExpensesTab();
         renderDirectoryTab();
       }
@@ -2554,17 +2832,18 @@
         });
 
         const catPicker = document.getElementById('doc-catalog-picker');
-        catPicker.innerHTML = '<option value="">+ Quick-add from catalog...</option>';
+        catPicker.innerHTML = '<option value="">+ Quick-add from saved items...</option>';
         state.catalog.forEach(item => {
           const opt = document.createElement('option');
           opt.value = item.id;
-          opt.textContent = (item.sku ? item.sku + ' — ' : '') + item.description + ' (' + formatMoney(item.price) + ')';
+          const uLabel = item.unit ? (' / ' + item.unit) : '';
+          opt.textContent = (item.sku ? item.sku + ' — ' : '') + item.description + ' (' + formatMoney(item.price) + uLabel + ')';
           catPicker.appendChild(opt);
         });
       }
 
       function addLineItemRow(itemData) {
-        const rowData = Object.assign({ sku: '', description: '', qty: 1, price: 0 }, itemData || {});
+        const rowData = Object.assign({ sku: '', description: '', qty: 1, unit: getDefaultUnit(), price: 0 }, itemData || {});
         const tbody = document.getElementById('doc-items-tbody');
         const tr = document.createElement('tr');
         tr.className = 'doc-line-row';
@@ -2572,6 +2851,7 @@
           <td><input type="text" class="input input-sm item-sku" value="${rowData.sku}" placeholder="SKU" /></td>
           <td><input type="text" class="input input-sm item-desc" required value="${rowData.description}" placeholder="Item or service description" /></td>
           <td><input type="number" class="input input-sm item-qty" required min="0.01" step="0.01" value="${rowData.qty}" /></td>
+          <td><select class="input input-sm item-unit">${buildUnitOptionsHtml(rowData.unit)}</select></td>
           <td><input type="number" class="input input-sm item-price" required min="0" step="0.01" value="${rowData.price}" /></td>
           <td class="item-line-total" style="text-align: right; font-weight: 700; white-space: nowrap;">${formatMoney(num(rowData.qty) * num(rowData.price))}</td>
           <td style="text-align: center;"><button type="button" class="btn btn-soft-danger btn-sm remove-row-btn">✕</button></td>
@@ -2654,7 +2934,7 @@
         if (existing && Array.isArray(existing.items) && existing.items.length > 0) {
           existing.items.forEach(it => addLineItemRow(it));
         } else {
-          addLineItemRow({ sku: '', description: '', qty: 1, price: 0 });
+          addLineItemRow({ sku: '', description: '', qty: 1, unit: getDefaultUnit(), price: 0 });
         }
 
         recalculateEditor();
@@ -2676,9 +2956,12 @@
           const sku = tr.querySelector('.item-sku').value.trim();
           const description = tr.querySelector('.item-desc').value.trim();
           const qty = num(tr.querySelector('.item-qty').value, 1);
+          const unit = tr.querySelector('.item-unit').value || getDefaultUnit();
           const price = num(tr.querySelector('.item-price').value, 0);
           if (description || qty > 0 || price > 0) {
-            items.push({ sku, description: description || 'Service / Item', qty, price, total: qty * price });
+            const finalDesc = description || 'Service / Item';
+            items.push({ sku, description: finalDesc, qty, unit, price, total: qty * price });
+            autoSaveLineItemToCatalog(sku, finalDesc, unit, price);
           }
         });
 
@@ -2731,12 +3014,12 @@
         if (editId) {
           const idx = targetList.findIndex(r => r.id === editId);
           if (idx !== -1) targetList[idx] = record;
-          showToast(docNumber + ' updated');
+          showToast(docNumber + ' updated & items saved');
         } else {
           targetList.unshift(record);
           if (isInvoice) state.nextInvoiceSeq += 1;
           else state.nextQuoteSeq += 1;
-          showToast(docNumber + ' saved');
+          showToast(docNumber + ' saved & items auto-saved');
         }
 
         closeDocumentEditor();
@@ -2744,11 +3027,11 @@
       }
 
       // =====================================================================
-      // A4 PRINT PREVIEW & 4 THEMES
+      // A4 PRINT PREVIEW & SWITCHABLE THEMES (BLUE, RED, DARK, EMERALD, GRID)
       // =====================================================================
       function applyPreviewTheme(themeClass) {
         const sheet = document.getElementById('print-target');
-        sheet.classList.remove('theme-royal', 'theme-midnight', 'theme-emerald', 'theme-grid');
+        sheet.classList.remove('theme-royal', 'theme-crimson', 'theme-midnight', 'theme-emerald', 'theme-grid');
         sheet.classList.add(themeClass || 'theme-royal');
       }
 
@@ -2781,8 +3064,7 @@
         document.getElementById('prev-cust-name').textContent = doc.customerName;
         document.getElementById('prev-cust-address').textContent = doc.customerAddress || '';
         document.getElementById('prev-cust-contact').textContent = [doc.customerPhone, doc.customerEmail].filter(Boolean).join(' • ');
-        
-        // Format dates as DD-MM-YYYY
+
         document.getElementById('prev-date').textContent = formatDisplayDate(doc.date);
         document.getElementById('prev-due-caption').textContent = isInvoice ? 'Due Date:' : 'Valid Until:';
         document.getElementById('prev-due-date').textContent = formatDisplayDate(doc.dueDate);
@@ -2792,7 +3074,7 @@
             <td>${idx + 1}</td>
             <td style="font-family: monospace; font-size: 11.5px;">${it.sku || '—'}</td>
             <td style="font-weight: 600;">${it.description}</td>
-            <td style="text-align: center;">${it.qty}</td>
+            <td style="text-align: center; white-space: nowrap;">${it.qty} ${it.unit || ''}</td>
             <td style="text-align: right; white-space: nowrap;">${formatMoney(it.price)}</td>
             <td style="text-align: right; font-weight: 700; white-space: nowrap;">${formatMoney(it.total)}</td>
           </tr>
@@ -2963,6 +3245,13 @@
         showToast('Expenses CSV exported');
       }
 
+      function refreshUnitSelects() {
+        const defU = getDefaultUnit();
+        document.getElementById('item-page-unit').innerHTML = buildUnitOptionsHtml(defU);
+        document.getElementById('cat-unit').innerHTML = buildUnitOptionsHtml(defU);
+        document.getElementById('set-default-unit').innerHTML = buildUnitOptionsHtml(defU);
+      }
+
       function populateSettingsForm() {
         const p = state.profile;
         document.getElementById('set-biz-name').value = p.businessName || 'DM Tech Solutions';
@@ -2975,10 +3264,25 @@
         document.getElementById('set-email').value = p.email || '';
         document.getElementById('set-address').value = p.address || '';
         document.getElementById('set-notes').value = p.footerNote || '';
+
+        document.getElementById('set-custom-units').value = getAvailableUnits().join(', ');
+        refreshUnitSelects();
+        document.getElementById('set-default-unit').value = getDefaultUnit();
+        document.getElementById('set-auto-save-items').value = p.autoSaveItems === false ? 'false' : 'true';
+        document.getElementById('set-nav-invoices').value = p.navInvoicesLabel || 'Invoices';
+        document.getElementById('set-nav-quotations').value = p.navQuotationsLabel || 'Quotations';
+        document.getElementById('set-nav-items').value = p.navItemsLabel || 'Items & Prices';
       }
 
       function handleSettingsSubmit(e) {
         e.preventDefault();
+        const parsedUnits = document.getElementById('set-custom-units').value
+          .split(',')
+          .map(u => u.trim())
+          .filter(Boolean);
+        const finalUnits = parsedUnits.length > 0 ? Array.from(new Set(parsedUnits)) : DEFAULT_UNITS.slice();
+        const chosenDefaultUnit = document.getElementById('set-default-unit').value;
+
         state.profile = {
           businessName: document.getElementById('set-biz-name').value.trim() || 'DM Tech Solutions',
           tagline: document.getElementById('set-tagline').value.trim(),
@@ -2989,8 +3293,15 @@
           phone: document.getElementById('set-phone').value.trim(),
           email: document.getElementById('set-email').value.trim(),
           address: document.getElementById('set-address').value.trim(),
-          footerNote: document.getElementById('set-notes').value.trim()
+          footerNote: document.getElementById('set-notes').value.trim(),
+          customUnits: finalUnits,
+          defaultUnit: finalUnits.includes(chosenDefaultUnit) ? chosenDefaultUnit : finalUnits[0],
+          autoSaveItems: document.getElementById('set-auto-save-items').value !== 'false',
+          navInvoicesLabel: document.getElementById('set-nav-invoices').value.trim() || 'Invoices',
+          navQuotationsLabel: document.getElementById('set-nav-quotations').value.trim() || 'Quotations',
+          navItemsLabel: document.getElementById('set-nav-items').value.trim() || 'Items & Prices'
         };
+        refreshUnitSelects();
         saveAndRender();
         showToast('Settings saved & synced to Google Drive');
       }
@@ -3127,13 +3438,46 @@
           if (lastRow && !lastDesc) {
             lastRow.querySelector('.item-sku').value = item.sku || '';
             lastRow.querySelector('.item-desc').value = item.description;
+            lastRow.querySelector('.item-unit').value = item.unit || getDefaultUnit();
             lastRow.querySelector('.item-price').value = num(item.price, 0);
             recalculateEditor();
           } else {
-            addLineItemRow({ sku: item.sku || '', description: item.description, qty: 1, price: num(item.price, 0) });
+            addLineItemRow({
+              sku: item.sku || '',
+              description: item.description,
+              unit: item.unit || getDefaultUnit(),
+              qty: 1,
+              price: num(item.price, 0)
+            });
           }
           e.target.value = '';
         });
+
+        document.getElementById('items-page-form').addEventListener('submit', e => {
+          e.preventDefault();
+          const editId = document.getElementById('item-edit-id').value;
+          const sku = document.getElementById('item-page-sku').value.trim();
+          const description = document.getElementById('item-page-desc').value.trim();
+          const unit = document.getElementById('item-page-unit').value || getDefaultUnit();
+          const price = num(document.getElementById('item-page-price').value, 0);
+          if (!description) return;
+
+          if (editId) {
+            const idx = state.catalog.findIndex(c => c.id === editId);
+            if (idx !== -1) {
+              state.catalog[idx] = { id: editId, sku, description, unit, price };
+            }
+            showToast('Item & price updated');
+          } else {
+            state.catalog.unshift({ id: 'cat_' + Date.now(), sku, description, unit, price });
+            showToast('Item & price saved');
+          }
+          cancelEditCatalogItem();
+          saveAndRender();
+        });
+
+        document.getElementById('item-page-cancel-edit').addEventListener('click', cancelEditCatalogItem);
+        document.getElementById('items-page-search').addEventListener('input', renderSeparateItemsTab);
 
         document.body.addEventListener('click', e => {
           const paidBtn = e.target.closest('.js-toggle-paid');
@@ -3172,6 +3516,12 @@
             return;
           }
 
+          const editCatBtn = e.target.closest('.js-edit-catalog-item');
+          if (editCatBtn) {
+            startEditCatalogItem(editCatBtn.getAttribute('data-id'));
+            return;
+          }
+
           const delCatBtn = e.target.closest('.js-delete-catalog');
           if (delCatBtn) {
             const id = delCatBtn.getAttribute('data-id');
@@ -3201,10 +3551,11 @@
         document.getElementById('catalog-form').addEventListener('submit', e => {
           e.preventDefault();
           const sku = document.getElementById('cat-sku').value.trim();
+          const unit = document.getElementById('cat-unit').value || getDefaultUnit();
           const description = document.getElementById('cat-desc').value.trim();
           const price = num(document.getElementById('cat-price').value, 0);
           if (!description) return;
-          state.catalog.unshift({ id: 'cat_' + Date.now(), sku, description, price });
+          state.catalog.unshift({ id: 'cat_' + Date.now(), sku, description, unit, price });
           document.getElementById('cat-sku').value = '';
           document.getElementById('cat-desc').value = '';
           document.getElementById('cat-price').value = '';
