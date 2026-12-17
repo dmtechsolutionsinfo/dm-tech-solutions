@@ -238,6 +238,82 @@
     }
 
     /* =====================================================================
+       LIVE AUTOCOMPLETE DROPDOWN FOR SKU & ITEM NAME
+       ===================================================================== */
+    .lookup-cell-wrap {
+      position: relative;
+      width: 100%;
+    }
+
+    .lookup-dropdown {
+      position: fixed;
+      z-index: 120;
+      min-width: 300px;
+      max-width: 440px;
+      max-height: 240px;
+      overflow-y: auto;
+      background: #ffffff;
+      border: 1px solid var(--border-strong);
+      border-radius: 10px;
+      box-shadow: 0 14px 32px -8px rgba(15, 23, 42, 0.22);
+      padding: 4px;
+    }
+
+    .lookup-option {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 8px 10px;
+      border-radius: 7px;
+      text-align: left;
+      background: transparent;
+    }
+
+    .lookup-option:hover,
+    .lookup-option.active {
+      background: var(--accent-soft);
+      color: var(--text-primary);
+    }
+
+    .lookup-option-main {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .lookup-option-title {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--text-primary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .lookup-option-sub {
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-top: 1px;
+    }
+
+    .lookup-option-price {
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--accent);
+      white-space: nowrap;
+    }
+
+    .lookup-hint-bar {
+      padding: 5px 10px;
+      font-size: 11px;
+      color: var(--text-muted);
+      background: #f8fafc;
+      border-top: 1px solid #f1f5f9;
+      border-radius: 0 0 8px 8px;
+    }
+
+    /* =====================================================================
        AUTH SCREEN LAYOUT
        ===================================================================== */
     #auth-screen {
@@ -600,7 +676,6 @@
       margin: 0 auto;
     }
 
-    /* 1. Classic Royal Blue (Original Blue Design) */
     .theme-royal .doc-banner {
       border-bottom: 3px solid #1d4ed8;
       padding-bottom: 20px;
@@ -617,7 +692,6 @@
       color: #1d4ed8;
     }
 
-    /* 2. Crimson Red (Exact Same Layout & Structure as Blue, in Rich Red) */
     .theme-crimson .doc-banner {
       border-bottom: 3px solid #dc2626;
       padding-bottom: 20px;
@@ -634,7 +708,6 @@
       color: #dc2626;
     }
 
-    /* 3. Executive Midnight Dark */
     .theme-midnight .doc-banner {
       background: #0f172a;
       color: #ffffff;
@@ -657,7 +730,6 @@
       color: #0f172a;
     }
 
-    /* 4. Modern Emerald Minimal */
     .theme-emerald .doc-banner {
       border-left: 5px solid #059669;
       padding-left: 18px;
@@ -678,7 +750,6 @@
       color: #059669;
     }
 
-    /* 5. Compact Technical Grid */
     .theme-grid .doc-banner {
       border: 1.5px solid #334155;
       padding: 18px;
@@ -768,6 +839,9 @@
   <!-- Toast Notifications -->
   <div id="toast-container"></div>
 
+  <!-- Shared Floating Autocomplete Dropdown -->
+  <div id="item-lookup-dropdown" class="lookup-dropdown hidden" role="listbox"></div>
+
   <!-- =====================================================================
        1. AUTHENTICATION SCREEN (STRICT USERNAME LOGIN VERIFICATION)
        ===================================================================== -->
@@ -816,7 +890,6 @@
           <button type="button" id="auth-tab-signup" class="auth-tab">Create Account</button>
         </div>
 
-        <!-- Strict Username Sign In Form -->
         <form id="login-form" style="padding: 24px; display: flex; flex-direction: column; gap: 15px;">
           <div>
             <label class="label" for="login-username">Username *</label>
@@ -830,7 +903,6 @@
           <button type="submit" id="login-submit-btn" class="btn btn-primary" style="width: 100%; padding: 11px 16px;">Verify & Open Workspace</button>
         </form>
 
-        <!-- Sign Up Form -->
         <form id="signup-form" class="hidden" style="padding: 22px 24px; display: flex; flex-direction: column; gap: 12px;">
           <div>
             <label class="label" for="signup-username">Username (Unique Login ID) *</label>
@@ -875,7 +947,6 @@
   <div id="app-screen" class="hidden">
     <div id="sidebar-overlay" class="sidebar-overlay"></div>
 
-    <!-- Sidebar -->
     <aside id="sidebar" class="sidebar">
       <div class="sidebar-brand">
         <div class="sidebar-brand-left">
@@ -928,7 +999,6 @@
       </div>
     </aside>
 
-    <!-- Main Column -->
     <div class="main-shell">
       <header class="topbar">
         <div style="display: flex; align-items: center; gap: 12px; min-width: 0;">
@@ -946,9 +1016,7 @@
       </header>
 
       <main class="content-container">
-        <!-- =============================================================
-             TAB 1: DASHBOARD & PROFIT
-             ============================================================= -->
+        <!-- TAB 1: DASHBOARD & PROFIT -->
         <section id="tab-dashboard" style="display: flex; flex-direction: column; gap: 20px;">
           <div class="grid-4">
             <div class="card" style="padding: 18px;">
@@ -1052,9 +1120,7 @@
           </div>
         </section>
 
-        <!-- =============================================================
-             TAB 2: INVOICES MANAGEMENT
-             ============================================================= -->
+        <!-- TAB 2: INVOICES MANAGEMENT -->
         <section id="tab-invoices" class="hidden" style="display: flex; flex-direction: column; gap: 16px;">
           <div class="card" style="padding: 16px 18px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;">
             <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px; flex: 1; min-width: 240px;">
@@ -1087,9 +1153,7 @@
           </div>
         </section>
 
-        <!-- =============================================================
-             TAB 3: QUOTATIONS MANAGEMENT
-             ============================================================= -->
+        <!-- TAB 3: QUOTATIONS MANAGEMENT -->
         <section id="tab-quotations" class="hidden" style="display: flex; flex-direction: column; gap: 16px;">
           <div class="card" style="padding: 16px 18px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;">
             <input type="text" id="quote-search" class="input" style="max-width: 300px;" placeholder="Search quotation # or customer..." />
@@ -1115,9 +1179,7 @@
           </div>
         </section>
 
-        <!-- =============================================================
-             TAB 4: SEPARATE SAVED ITEMS & PRICES VIEW (ADD / EDIT / DELETE)
-             ============================================================= -->
+        <!-- TAB 4: SEPARATE SAVED ITEMS & PRICES VIEW -->
         <section id="tab-items" class="hidden" style="display: flex; flex-direction: column; gap: 18px;">
           <div class="card" style="padding: 20px;">
             <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 14px;">
@@ -1175,9 +1237,7 @@
           </div>
         </section>
 
-        <!-- =============================================================
-             TAB 5: EXPENSES TRACKER
-             ============================================================= -->
+        <!-- TAB 5: EXPENSES TRACKER -->
         <section id="tab-expenses" class="hidden" style="display: flex; flex-direction: column; gap: 18px;">
           <div class="card" style="padding: 20px;">
             <h2 style="margin: 0 0 14px; font-size: 15px; font-weight: 700;">Record Business Expense</h2>
@@ -1264,15 +1324,13 @@
           </div>
         </section>
 
-        <!-- =============================================================
-             TAB 6: CATALOG & CLIENTS DIRECTORY
-             ============================================================= -->
+        <!-- TAB 6: CATALOG & CLIENTS DIRECTORY -->
         <section id="tab-directory" class="hidden" style="display: flex; flex-direction: column; gap: 18px;">
           <div class="grid-2">
             <div class="card" style="padding: 20px; display: flex; flex-direction: column; gap: 14px;">
               <div>
                 <h2 style="margin: 0; font-size: 15px; font-weight: 700;">Product & Service Catalog</h2>
-                <p style="margin: 2px 0 0; font-size: 12px; color: var(--text-muted);">Quick-add items into Invoices & Quotations</p>
+                <p style="margin: 2px 0 0; font-size: 12px; color: var(--text-muted);">Auto-appears when typing SKU or Item Name in Invoices & Quotations</p>
               </div>
               <form id="catalog-form" style="display: flex; flex-direction: column; gap: 10px;">
                 <div class="form-3col">
@@ -1357,9 +1415,7 @@
           </div>
         </section>
 
-        <!-- =============================================================
-             TAB 7: SETTINGS, CUSTOMIZATION, THEMES, DRIVE & RESET
-             ============================================================= -->
+        <!-- TAB 7: SETTINGS, CUSTOMIZATION, THEMES, DRIVE & RESET -->
         <section id="tab-settings" class="hidden" style="display: flex; flex-direction: column; gap: 18px; max-width: 960px;">
           <div class="card" style="padding: 22px;">
             <h2 style="margin: 0 0 4px; font-size: 16px; font-weight: 700;">DM Tech Solutions — Company, Currency & PDF Theme</h2>
@@ -1509,7 +1565,7 @@
        3. CREATE / EDIT INVOICE OR QUOTATION MODAL
        ===================================================================== -->
   <div id="doc-modal" class="modal-backdrop hidden">
-    <div class="modal-panel" style="max-width: 920px;">
+    <div class="modal-panel" style="max-width: 940px;">
       <div class="modal-header">
         <div>
           <h3 id="doc-modal-title" style="margin: 0; font-size: 16px; font-weight: 800;">Create Invoice</h3>
@@ -1581,23 +1637,21 @@
 
         <div>
           <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px;">
-            <span style="font-size: 12px; font-weight: 700; text-transform: uppercase; color: var(--text-secondary);">Line Items (Auto-saves Item & Price)</span>
-            <div style="display: flex; flex-wrap: wrap; gap: 8px;">
-              <select id="doc-catalog-picker" class="input input-sm" style="max-width: 240px;">
-                <option value="">+ Quick-add from saved items...</option>
-              </select>
-              <button type="button" id="add-line-item-btn" class="btn btn-soft-primary btn-sm">+ Add Row</button>
+            <div>
+              <span style="font-size: 12px; font-weight: 700; text-transform: uppercase; color: var(--text-secondary);">Line Items</span>
+              <span style="font-size: 11.5px; color: var(--text-muted); margin-left: 6px;">Type SKU or Item Name for instant auto-suggestion • New items & prices auto-save on save</span>
             </div>
+            <button type="button" id="add-line-item-btn" class="btn btn-soft-primary btn-sm">+ Add Row</button>
           </div>
 
-          <div class="table-wrap" style="border: 1px solid var(--border-light); border-radius: 10px;">
-            <table style="min-width: 680px;">
+          <div class="table-wrap" style="border: 1px solid var(--border-light); border-radius: 10px; overflow: visible;">
+            <table style="min-width: 720px;">
               <thead>
                 <tr>
-                  <th style="width: 105px;">SKU</th>
-                  <th>Description</th>
-                  <th style="width: 80px;">Qty</th>
-                  <th style="width: 95px;">Unit</th>
+                  <th style="width: 135px;">SKU (Auto)</th>
+                  <th>Item / Service Name (Auto)</th>
+                  <th style="width: 82px;">Qty</th>
+                  <th style="width: 92px;">Unit</th>
                   <th style="width: 125px;">Unit Price</th>
                   <th style="width: 125px; text-align: right;">Total</th>
                   <th style="width: 44px;"></th>
@@ -1790,7 +1844,6 @@
 
       const DEFAULT_UNITS = ['pcs', 'm', 'cm', 'mm', 'ft', 'in', 'kg', 'g', 'hrs', 'set', 'box', 'roll'];
 
-      // Clean SVG without clipPath so it renders reliably in Print / Save PDF
       const DM_HEX_LOGO_SVG = `
         <svg width="100%" height="100%" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
           <polygon points="100,10 178,55 178,145 100,190 22,145 22,55" fill="#030712" stroke="#ffffff" stroke-width="9" stroke-linejoin="miter" />
@@ -1820,6 +1873,14 @@
       let state = null;
       let currentPreview = { type: 'invoice', id: null };
       let pendingConfirmCallback = null;
+
+      // Live Autocomplete State
+      let lookupState = {
+        inputEl: null,
+        rowEl: null,
+        matches: [],
+        activeIndex: 0
+      };
 
       // =====================================================================
       // UTILITIES & GOOGLE DRIVE API CLIENT
@@ -1884,6 +1945,20 @@
           set.add(String(selectedUnit).trim());
         }
         return Array.from(set).map(u => `<option value="${u}"${u === chosen ? ' selected' : ''}>${u}</option>`).join('');
+      }
+
+      function ensureUnitOption(selectEl, unitVal) {
+        if (!selectEl || !unitVal) return;
+        const cleanU = String(unitVal).trim();
+        if (!cleanU) return;
+        const exists = Array.from(selectEl.options).some(opt => opt.value === cleanU);
+        if (!exists) {
+          const opt = document.createElement('option');
+          opt.value = cleanU;
+          opt.textContent = cleanU;
+          selectEl.appendChild(opt);
+        }
+        selectEl.value = cleanU;
       }
 
       async function sha256Hex(plainText) {
@@ -2205,6 +2280,88 @@
       }
 
       // =====================================================================
+      // LIVE SKU & ITEM NAME AUTOCOMPLETE DROPDOWN
+      // =====================================================================
+      function hideItemLookup() {
+        const dd = document.getElementById('item-lookup-dropdown');
+        if (dd) {
+          dd.classList.add('hidden');
+          dd.innerHTML = '';
+        }
+        lookupState.inputEl = null;
+        lookupState.rowEl = null;
+        lookupState.matches = [];
+        lookupState.activeIndex = 0;
+      }
+
+      function applyLookupItem(catalogItem) {
+        if (!lookupState.rowEl || !catalogItem) return;
+        const skuInput = lookupState.rowEl.querySelector('.item-sku');
+        const descInput = lookupState.rowEl.querySelector('.item-desc');
+        const unitSelect = lookupState.rowEl.querySelector('.item-unit');
+        const priceInput = lookupState.rowEl.querySelector('.item-price');
+        const qtyInput = lookupState.rowEl.querySelector('.item-qty');
+
+        if (skuInput) skuInput.value = catalogItem.sku || '';
+        if (descInput) descInput.value = catalogItem.description || '';
+        if (unitSelect) ensureUnitOption(unitSelect, catalogItem.unit || getDefaultUnit());
+        if (priceInput) priceInput.value = num(catalogItem.price, 0);
+
+        recalculateEditor();
+        hideItemLookup();
+        if (qtyInput) {
+          qtyInput.focus();
+          qtyInput.select();
+        }
+      }
+
+      function renderLookupDropdown(inputEl, rowEl, queryText) {
+        if (!state || !Array.isArray(state.catalog) || state.catalog.length === 0) {
+          hideItemLookup();
+          return;
+        }
+
+        const q = String(queryText || '').trim().toLowerCase();
+        const matches = state.catalog.filter(item => {
+          if (!q) return true;
+          const skuMatch = String(item.sku || '').toLowerCase().includes(q);
+          const descMatch = String(item.description || '').toLowerCase().includes(q);
+          return skuMatch || descMatch;
+        }).slice(0, 8);
+
+        if (matches.length === 0) {
+          hideItemLookup();
+          return;
+        }
+
+        lookupState.inputEl = inputEl;
+        lookupState.rowEl = rowEl;
+        lookupState.matches = matches;
+        lookupState.activeIndex = 0;
+
+        const dd = document.getElementById('item-lookup-dropdown');
+        const rect = inputEl.getBoundingClientRect();
+
+        dd.style.top = Math.min(rect.bottom + 4, window.innerHeight - 250) + 'px';
+        dd.style.left = Math.max(12, Math.min(rect.left, window.innerWidth - 330)) + 'px';
+        dd.style.width = Math.max(rect.width, 310) + 'px';
+
+        dd.innerHTML =
+          matches.map((item, idx) => `
+            <button type="button" class="lookup-option${idx === 0 ? ' active' : ''}" data-lookup-idx="${idx}">
+              <div class="lookup-option-main">
+                <div class="lookup-option-title">${item.description}</div>
+                <div class="lookup-option-sub">${item.sku ? ('SKU: ' + item.sku + ' • ') : ''}Unit: ${item.unit || 'pcs'}</div>
+              </div>
+              <div class="lookup-option-price">${formatMoney(item.price)}</div>
+            </button>
+          `).join('') +
+          '<div class="lookup-hint-bar">Click item or press Enter to fill • New items save automatically</div>';
+
+        dd.classList.remove('hidden');
+      }
+
+      // =====================================================================
       // USERNAME AUTHENTICATION HANDLERS
       // =====================================================================
       function switchAuthMode(mode) {
@@ -2316,6 +2473,7 @@
       }
 
       function handleLogout() {
+        hideItemLookup();
         try {
           sessionStorage.removeItem(SESSION_KEY);
         } catch (e) {}
@@ -2830,16 +2988,6 @@
           opt.textContent = c.name;
           clientPicker.appendChild(opt);
         });
-
-        const catPicker = document.getElementById('doc-catalog-picker');
-        catPicker.innerHTML = '<option value="">+ Quick-add from saved items...</option>';
-        state.catalog.forEach(item => {
-          const opt = document.createElement('option');
-          opt.value = item.id;
-          const uLabel = item.unit ? (' / ' + item.unit) : '';
-          opt.textContent = (item.sku ? item.sku + ' — ' : '') + item.description + ' (' + formatMoney(item.price) + uLabel + ')';
-          catPicker.appendChild(opt);
-        });
       }
 
       function addLineItemRow(itemData) {
@@ -2848,8 +2996,16 @@
         const tr = document.createElement('tr');
         tr.className = 'doc-line-row';
         tr.innerHTML = `
-          <td><input type="text" class="input input-sm item-sku" value="${rowData.sku}" placeholder="SKU" /></td>
-          <td><input type="text" class="input input-sm item-desc" required value="${rowData.description}" placeholder="Item or service description" /></td>
+          <td>
+            <div class="lookup-cell-wrap">
+              <input type="text" class="input input-sm item-sku" autocomplete="off" value="${rowData.sku}" placeholder="Type SKU..." />
+            </div>
+          </td>
+          <td>
+            <div class="lookup-cell-wrap">
+              <input type="text" class="input input-sm item-desc" autocomplete="off" required value="${rowData.description}" placeholder="Type item or service name..." />
+            </div>
+          </td>
           <td><input type="number" class="input input-sm item-qty" required min="0.01" step="0.01" value="${rowData.qty}" /></td>
           <td><select class="input input-sm item-unit">${buildUnitOptionsHtml(rowData.unit)}</select></td>
           <td><input type="number" class="input input-sm item-price" required min="0" step="0.01" value="${rowData.price}" /></td>
@@ -2886,6 +3042,7 @@
       }
 
       function openDocumentEditor(docType, editId) {
+        hideItemLookup();
         const isInvoice = docType === 'invoice';
         const list = isInvoice ? state.invoices : state.quotations;
         const existing = editId ? list.find(d => d.id === editId) : null;
@@ -2942,11 +3099,13 @@
       }
 
       function closeDocumentEditor() {
+        hideItemLookup();
         document.getElementById('doc-modal').classList.add('hidden');
       }
 
       function handleDocumentFormSubmit(e) {
         e.preventDefault();
+        hideItemLookup();
         const isInvoice = document.getElementById('doc-edit-type').value === 'invoice';
         const editId = document.getElementById('doc-edit-id').value;
         const docNumber = document.getElementById('doc-modal-number').textContent;
@@ -3027,7 +3186,7 @@
       }
 
       // =====================================================================
-      // A4 PRINT PREVIEW & SWITCHABLE THEMES (BLUE, RED, DARK, EMERALD, GRID)
+      // A4 PRINT PREVIEW & SWITCHABLE THEMES
       // =====================================================================
       function applyPreviewTheme(themeClass) {
         const sheet = document.getElementById('print-target');
@@ -3404,9 +3563,65 @@
         document.getElementById('add-line-item-btn').addEventListener('click', () => addLineItemRow());
         document.getElementById('doc-form').addEventListener('submit', handleDocumentFormSubmit);
 
-        document.getElementById('doc-items-tbody').addEventListener('input', recalculateEditor);
-        document.getElementById('doc-items-tbody').addEventListener('click', e => {
+        const docItemsTbody = document.getElementById('doc-items-tbody');
+
+        docItemsTbody.addEventListener('focusin', e => {
+          if (e.target.classList.contains('item-sku') || e.target.classList.contains('item-desc')) {
+            renderLookupDropdown(e.target, e.target.closest('tr'), e.target.value);
+          }
+        });
+
+        docItemsTbody.addEventListener('input', e => {
+          if (e.target.classList.contains('item-sku') || e.target.classList.contains('item-desc')) {
+            renderLookupDropdown(e.target, e.target.closest('tr'), e.target.value);
+          }
+          recalculateEditor();
+        });
+
+        docItemsTbody.addEventListener('keydown', e => {
+          if (!e.target.classList.contains('item-sku') && !e.target.classList.contains('item-desc')) return;
+          const dd = document.getElementById('item-lookup-dropdown');
+          if (dd.classList.contains('hidden') || !lookupState.matches.length) return;
+
+          if (e.key === 'ArrowDown') {
+            e.preventDefault();
+            lookupState.activeIndex = (lookupState.activeIndex + 1) % lookupState.matches.length;
+            const opts = dd.querySelectorAll('.lookup-option');
+            opts.forEach((o, i) => o.classList.toggle('active', i === lookupState.activeIndex));
+          } else if (e.key === 'ArrowUp') {
+            e.preventDefault();
+            lookupState.activeIndex = (lookupState.activeIndex - 1 + lookupState.matches.length) % lookupState.matches.length;
+            const opts = dd.querySelectorAll('.lookup-option');
+            opts.forEach((o, i) => o.classList.toggle('active', i === lookupState.activeIndex));
+          } else if (e.key === 'Enter') {
+            e.preventDefault();
+            const chosen = lookupState.matches[lookupState.activeIndex];
+            if (chosen) applyLookupItem(chosen);
+          } else if (e.key === 'Escape') {
+            hideItemLookup();
+          }
+        });
+
+        document.getElementById('item-lookup-dropdown').addEventListener('mousedown', e => {
+          const optBtn = e.target.closest('.lookup-option');
+          if (!optBtn) return;
+          e.preventDefault();
+          const idx = parseInt(optBtn.getAttribute('data-lookup-idx'), 10);
+          const chosen = lookupState.matches[idx];
+          if (chosen) applyLookupItem(chosen);
+        });
+
+        document.addEventListener('click', e => {
+          const dd = document.getElementById('item-lookup-dropdown');
+          if (!dd || dd.classList.contains('hidden')) return;
+          if (!dd.contains(e.target) && !e.target.classList.contains('item-sku') && !e.target.classList.contains('item-desc')) {
+            hideItemLookup();
+          }
+        });
+
+        docItemsTbody.addEventListener('click', e => {
           if (e.target.classList.contains('remove-row-btn')) {
+            hideItemLookup();
             const rows = document.querySelectorAll('.doc-line-row');
             if (rows.length > 1) {
               e.target.closest('tr').remove();
@@ -3427,30 +3642,6 @@
           document.getElementById('doc-cust-phone').value = client.phone || '';
           document.getElementById('doc-cust-email').value = client.email || '';
           document.getElementById('doc-cust-address').value = client.address || '';
-        });
-
-        document.getElementById('doc-catalog-picker').addEventListener('change', e => {
-          const item = state.catalog.find(c => c.id === e.target.value);
-          if (!item) return;
-          const rows = document.querySelectorAll('.doc-line-row');
-          const lastRow = rows[rows.length - 1];
-          const lastDesc = lastRow ? lastRow.querySelector('.item-desc').value.trim() : '';
-          if (lastRow && !lastDesc) {
-            lastRow.querySelector('.item-sku').value = item.sku || '';
-            lastRow.querySelector('.item-desc').value = item.description;
-            lastRow.querySelector('.item-unit').value = item.unit || getDefaultUnit();
-            lastRow.querySelector('.item-price').value = num(item.price, 0);
-            recalculateEditor();
-          } else {
-            addLineItemRow({
-              sku: item.sku || '',
-              description: item.description,
-              unit: item.unit || getDefaultUnit(),
-              qty: 1,
-              price: num(item.price, 0)
-            });
-          }
-          e.target.value = '';
         });
 
         document.getElementById('items-page-form').addEventListener('submit', e => {
