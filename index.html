@@ -145,16 +145,6 @@
     .badge-neutral { background: var(--bg-subtle); color: var(--text-secondary); }
     .badge-info { background: var(--accent-soft); color: var(--accent); }
 
-    .lock-banner {
-      background: #fffbeb;
-      border: 1px solid #fde68a;
-      color: #92400e;
-      padding: 10px 12px;
-      border-radius: 10px;
-      font-size: 12px;
-      font-weight: 600;
-    }
-
     /* Live Autocomplete Dropdown */
     .lookup-cell-wrap { position: relative; width: 100%; }
     .lookup-dropdown {
@@ -356,7 +346,7 @@
   <div id="toast-container"></div>
   <div id="item-lookup-dropdown" class="lookup-dropdown hidden" role="listbox"></div>
 
-  <!-- 1. AUTH SCREEN (INVITE-ONLY ACCOUNT CREATION) -->
+  <!-- 1. AUTH SCREEN -->
   <div id="auth-screen">
     <div class="auth-box">
       <div class="auth-logo-wrap" aria-label="DM Tech Solutions Emblem">
@@ -383,7 +373,7 @@
       <div class="auth-card">
         <div class="auth-tabs">
           <button type="button" id="auth-tab-login" class="auth-tab active">Username Sign In</button>
-          <button type="button" id="auth-tab-signup" class="auth-tab">Invite Account</button>
+          <button type="button" id="auth-tab-signup" class="auth-tab">Create Account</button>
         </div>
 
         <form id="login-form" style="padding: 24px; display: flex; flex-direction: column; gap: 15px;">
@@ -400,13 +390,6 @@
         </form>
 
         <form id="signup-form" class="hidden" style="padding: 22px 24px; display: flex; flex-direction: column; gap: 12px;">
-          <div class="lock-banner">
-            Restricted Access: Only users with Dayalan's Admin Invite Code can create an account.
-          </div>
-          <div>
-            <label class="label" for="signup-invite-code">Admin Invite Code *</label>
-            <input type="password" id="signup-invite-code" class="input" required placeholder="Enter admin permission code" />
-          </div>
           <div>
             <label class="label" for="signup-username">Username (Unique Login ID) *</label>
             <input type="text" id="signup-username" class="input" required pattern="[a-zA-Z0-9_.-]{3,30}" placeholder="e.g. dmtech_admin" />
@@ -438,7 +421,7 @@
             <input type="text" id="signup-address" class="input" placeholder="No. 25, Galle Road, Colombo" />
           </div>
           <div id="signup-error" class="hidden" style="background: var(--danger-soft); color: var(--danger); padding: 10px 12px; border-radius: 8px; font-size: 12.5px; font-weight: 600;"></div>
-          <button type="submit" id="signup-submit-btn" class="btn btn-primary" style="width: 100%; padding: 11px 16px; margin-top: 4px;">Create Approved Account & Sync Drive</button>
+          <button type="submit" id="signup-submit-btn" class="btn btn-primary" style="width: 100%; padding: 11px 16px; margin-top: 4px;">Create Account & Sync Drive</button>
         </form>
       </div>
     </div>
@@ -620,7 +603,7 @@
           </div>
         </section>
 
-        <!-- TAB 4: ITEMS & PRICES -->
+        <!-- TAB 4: ITEMS & PRICES (WITH COST PRICE & MARGIN) -->
         <section id="tab-items" class="hidden" style="display: flex; flex-direction: column; gap: 18px;">
           <div class="card" style="padding: 20px;">
             <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 14px;">
@@ -747,7 +730,7 @@
           </div>
         </section>
 
-        <!-- TAB 6: CATALOG & CLIENTS -->
+        <!-- TAB 6: CATALOG & CLIENTS (WITH LEDGER BUTTON) -->
         <section id="tab-directory" class="hidden" style="display: flex; flex-direction: column; gap: 18px;">
           <div class="grid-2">
             <div class="card" style="padding: 20px; display: flex; flex-direction: column; gap: 14px;">
@@ -976,7 +959,7 @@
     </div>
   </div>
 
-  <!-- 4. A4 PRINT PREVIEW MODAL -->
+  <!-- 4. A4 PRINT PREVIEW MODAL (WITH WATERMARK & WHATSAPP SHARE) -->
   <div id="preview-modal" class="modal-backdrop hidden">
     <div class="modal-panel" style="max-width: 920px; background: #e2e8f0;">
       <div class="modal-header no-print" style="background: #0f172a; color: #ffffff; border-bottom-color: #1e293b;">
@@ -1073,7 +1056,7 @@
     </div>
   </div>
 
-  <!-- 5. CLIENT LEDGER MODAL -->
+  <!-- 5. CLIENT LEDGER (STATEMENT OF ACCOUNT) MODAL -->
   <div id="ledger-modal" class="modal-backdrop hidden">
     <div class="modal-panel" style="max-width: 900px;">
       <div class="modal-header no-print">
@@ -1131,9 +1114,8 @@
       'use strict';
 
       const DRIVE_API_URL = 'https://script.google.com/macros/s/AKfycbwRqlJUHv5_F-GIMX0z6LZAL2qX9QrD4M6NBcCKQWJMiB4ujpk5R7u7HaUuNkbeTb2O/exec';
-      const REGISTRATION_ACCESS_CODE = 'DMTECH-ADMIN-2026';
-      const CACHE_KEY = 'dm_tech_drive_cache_v5';
-      const SESSION_KEY = 'dm_tech_verified_session_v5';
+      const CACHE_KEY = 'dm_tech_drive_cache_v4';
+      const SESSION_KEY = 'dm_tech_verified_session_v4';
 
       const CURRENCY_SYMBOLS = {
         LKR: 'Rs. ', USD: '$', EUR: '€', GBP: '£', INR: '₹', AED: 'AED ', AUD: 'A$', SGD: 'S$'
@@ -1456,6 +1438,7 @@
         }
       }
 
+      // Live Autocomplete
       function hideItemLookup() {
         const dd = document.getElementById('item-lookup-dropdown');
         if (dd) { dd.classList.add('hidden'); dd.innerHTML = ''; }
@@ -1500,6 +1483,7 @@
         dd.classList.remove('hidden');
       }
 
+      // Auth
       function switchAuthMode(mode) {
         const isLogin = mode === 'login';
         document.getElementById('auth-tab-login').classList.toggle('active', isLogin);
@@ -1535,21 +1519,12 @@
       }
       async function handleSignupSubmit(e) {
         e.preventDefault();
-        const errBox = document.getElementById('signup-error');
-        errBox.classList.add('hidden');
-
-        const inviteCode = document.getElementById('signup-invite-code').value.trim();
-        if (inviteCode !== REGISTRATION_ACCESS_CODE) {
-          errBox.textContent = "Permission denied: Invalid Admin Invite Code. Only Dayalan's approval can create an account.";
-          errBox.classList.remove('hidden');
-          return;
-        }
-
         const username = document.getElementById('signup-username').value.trim().toLowerCase();
         const email = document.getElementById('signup-email').value.trim().toLowerCase();
         const password = document.getElementById('signup-password').value;
+        const errBox = document.getElementById('signup-error');
         const btn = document.getElementById('signup-submit-btn');
-        btn.disabled = true; btn.textContent = 'Creating & Syncing Drive...';
+        errBox.classList.add('hidden'); btn.disabled = true; btn.textContent = 'Creating & Syncing Drive...';
         try {
           const passwordHash = await sha256Hex(password);
           const newWs = createDefaultWorkspace(username, {
@@ -1558,11 +1533,11 @@
             phone: document.getElementById('signup-phone').value.trim(),
             email, address: document.getElementById('signup-address').value.trim()
           });
-          await driveRequest({ action: 'register', username, email, passwordHash, inviteCode, workspace: newWs });
+          await driveRequest({ action: 'register', username, email, passwordHash, workspace: newWs });
           enterVerifiedWorkspace(username, passwordHash, newWs);
-          showToast('Approved account created & saved to Google Drive');
+          showToast('Account registered & saved to Google Drive');
         } catch (err) { errBox.textContent = err.message; errBox.classList.remove('hidden'); }
-        finally { btn.disabled = false; btn.textContent = 'Create Approved Account & Sync Drive'; }
+        finally { btn.disabled = false; btn.textContent = 'Create Account & Sync Drive'; }
       }
       function handleLogout() {
         hideItemLookup();
@@ -1573,6 +1548,7 @@
         document.getElementById('login-password').value = '';
       }
 
+      // Navigation
       const TAB_META = {
         dashboard: ['Dashboard & Profit', 'Real-time revenue, expenses, net profit & Google Drive cloud sync'],
         invoices: ['Invoices', 'Create invoices, mark paid/unpaid, and export A4 PDFs'],
@@ -1601,6 +1577,7 @@
         renderAll();
       }
 
+      // Accounting helpers
       function isInvoiceOverdue(inv) { return inv && String(inv.status).toLowerCase() !== 'paid' && Boolean(inv.dueDate && inv.dueDate < todayISO()); }
       function getInvoicePaidAmount(inv) {
         const total = num(inv.grandTotal, 0);
@@ -1652,6 +1629,7 @@
         document.getElementById('kpi-pending-balance').textContent = formatMoney(pendingBalance);
         document.getElementById('kpi-pending-sub').textContent = unpaidInvoices.length + ' unpaid' + (overdueCount > 0 ? ' (' + overdueCount + ' overdue)' : '');
 
+        // Chart
         const now = new Date();
         const buckets = [];
         for (let offset = 5; offset >= 0; offset--) {
@@ -1672,6 +1650,7 @@
           </div>
         `).join('');
 
+        // Expense Bars
         const expBars = document.getElementById('expense-category-bars');
         if (!state.expenses.length || totalExpenses <= 0) {
           expBars.innerHTML = '<div style="font-size: 12.5px; color: var(--text-muted); padding: 16px 0;">No expenses recorded yet.</div>';
@@ -1684,6 +1663,7 @@
           }).join('');
         }
 
+        // Dash Tables
         document.getElementById('dash-invoices-body').innerHTML = !state.invoices.length
           ? '<tr><td colspan="5" style="text-align:center;color:var(--text-muted);padding:24px;">No saved invoices yet.</td></tr>'
           : state.invoices.slice(0, 6).map(inv => `
@@ -1862,6 +1842,7 @@
           `).join('');
       }
 
+      // Client Ledger (Statement of Account)
       function openClientLedger(clientId) {
         const client = state.clients.find(c => c.id === clientId);
         if (!client) return;
@@ -1930,6 +1911,7 @@
         renderSeparateItemsTab(); renderExpensesTab(); renderDirectoryTab();
       }
 
+      // Editor
       function populateEditorPickers() {
         const cp = document.getElementById('doc-client-picker');
         cp.innerHTML = '<option value="">Fill saved client...</option>';
@@ -2053,6 +2035,7 @@
         showToast(docNumber + ' saved & items auto-saved');
       }
 
+      // Print Preview + Watermark + WhatsApp
       function buildWhatsAppText(doc, isInvoice) {
         const lines = [
           `*${state.profile.businessName || 'DM Tech Solutions'}*`,
@@ -2131,6 +2114,7 @@
         document.getElementById('preview-modal').classList.remove('hidden');
       }
 
+      // Settings & Units
       function refreshUnitSelects() {
         const defU = getDefaultUnit();
         document.getElementById('item-page-unit').innerHTML = buildUnitOptionsHtml(defU);
@@ -2342,6 +2326,7 @@
           saveAndRender(); showToast('Client saved');
         });
 
+        // Preview + WhatsApp + Print
         document.getElementById('preview-theme-select').addEventListener('change', e => {
           applyPreviewTheme(e.target.value);
           if (state?.profile) { state.profile.pdfTheme = e.target.value; saveAndRender(); }
@@ -2369,6 +2354,7 @@
         });
         document.getElementById('close-preview-btn').addEventListener('click', () => document.getElementById('preview-modal').classList.add('hidden'));
 
+        // Ledger actions
         document.getElementById('ledger-csv-btn').addEventListener('click', exportLedgerCsv);
         document.getElementById('ledger-print-btn').addEventListener('click', () => {
           const target = document.getElementById('ledger-print-target');
@@ -2378,6 +2364,7 @@
         });
         document.getElementById('close-ledger-btn').addEventListener('click', () => document.getElementById('ledger-modal').classList.add('hidden'));
 
+        // Settings & Backup
         document.getElementById('settings-form').addEventListener('submit', e => {
           e.preventDefault();
           const finalUnits = Array.from(new Set(document.getElementById('set-custom-units').value.split(',').map(u => u.trim()).filter(Boolean)));
