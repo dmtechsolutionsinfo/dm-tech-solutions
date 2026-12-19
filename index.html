@@ -735,7 +735,17 @@
                 <div><label class="label" for="set-email">Email</label><input type="email" id="set-email" class="input" /></div>
               </div>
               <div><label class="label" for="set-address">Address</label><input type="text" id="set-address" class="input" /></div>
-              <div><label class="label" for="set-notes">Payment Terms & Bank Details</label><textarea id="set-notes" class="input" rows="2"></textarea></div>
+              <div class="form-2col">
+                <div>
+                  <label class="label" for="set-default-invoice-notes">Default Invoice Notes / Bank Details</label>
+                  <textarea id="set-default-invoice-notes" class="input" rows="2" placeholder="e.g. Payment due within 14 days. Bank: Commercial Bank..."></textarea>
+                </div>
+                <div>
+                  <label class="label" for="set-default-quote-notes">Default Quotation Notes / Validity</label>
+                  <textarea id="set-default-quote-notes" class="input" rows="2" placeholder="e.g. Quotation valid for 30 days. Installation included..."></textarea>
+                </div>
+              </div>
+              <div><label class="label" for="set-notes">PDF Footer Note</label><textarea id="set-notes" class="input" rows="2"></textarea></div>
               <div class="form-3col">
                 <div><label class="label" for="set-default-unit">Default Unit</label><select id="set-default-unit" class="input"></select></div>
                 <div>
@@ -807,7 +817,7 @@
               <div><label class="label" for="doc-status">Status</label><select id="doc-status" class="input input-sm"></select></div>
               <div id="doc-deposit-wrap"><label class="label" for="doc-deposit">Paid / Deposit</label><input type="number" id="doc-deposit" class="input input-sm" min="0" step="0.01" value="0" /></div>
             </div>
-            <input type="text" id="doc-notes" class="input input-sm" placeholder="Notes / Terms" />
+            <input type="text" id="doc-notes" class="input input-sm" placeholder="Notes / Terms (auto-filled from default notes)" />
           </div>
         </div>
 
@@ -987,6 +997,12 @@
       const isInvoiceOverdue = (inv) => String(inv.status).toLowerCase() !== 'paid' && Boolean(inv.dueDate && inv.dueDate < todayISO());
       const getInvoicePaidAmount = (inv) => String(inv.status).toLowerCase() === 'paid' ? num(inv.grandTotal) : Math.min(num(inv.deposit), num(inv.grandTotal));
       const getInvoiceBalanceDue = (inv) => Math.max(num(inv.grandTotal) - getInvoicePaidAmount(inv), 0);
+
+      function getDefaultNotesForType(docType) {
+        const p = (state && state.profile) || {};
+        if (docType === 'quotation') return p.defaultQuoteNotes || p.footerNote || '';
+        return p.defaultInvoiceNotes || p.footerNote || '';
+      }
 
       function pdfSafeText(str) {
         return String(str || '')
@@ -1174,6 +1190,8 @@
             navInvoicesLabel: 'Invoices',
             navQuotationsLabel: 'Quotations',
             navItemsLabel: 'Items & Prices',
+            defaultInvoiceNotes: 'Payment due within 14 days. Thank you for choosing DM Tech Solutions.',
+            defaultQuoteNotes: 'Quotation valid for 30 days. Prices subject to change after validity.',
             footerNote: 'Thank you for choosing DM Tech Solutions.'
           }, overrides),
           invoices: [],
@@ -1189,8 +1207,11 @@
       function normalizeWorkspace(raw, username) {
         const base = createDefaultWorkspace(username);
         const src = raw && typeof raw === 'object' ? raw : {};
+        const mergedProfile = Object.assign({}, base.profile, src.profile || {});
+        if (!mergedProfile.defaultInvoiceNotes) mergedProfile.defaultInvoiceNotes = mergedProfile.footerNote || base.profile.defaultInvoiceNotes;
+        if (!mergedProfile.defaultQuoteNotes) mergedProfile.defaultQuoteNotes = mergedProfile.footerNote || base.profile.defaultQuoteNotes;
         return Object.assign(base, src, {
-          profile: Object.assign({}, base.profile, src.profile || {}),
+          profile: mergedProfile,
           invoices: Array.isArray(src.invoices) ? src.invoices : [],
           quotations: Array.isArray(src.quotations) ? src.quotations : [],
           expenses: Array.isArray(src.expenses) ? src.expenses : [],
@@ -1566,7 +1587,7 @@
         document.getElementById('doc-issue-date').value = existing ? existing.date : todayISO();
         document.getElementById('doc-due-date').value = existing ? existing.dueDate : addDaysISO(isInvoice ? 14 : 30);
         document.getElementById('doc-deposit').value = existing ? existing.deposit || 0 : 0;
-        document.getElementById('doc-notes').value = existing ? existing.notes || '' : (state.profile.footerNote || '');
+        document.getElementById('doc-notes').value = existing ? (existing.notes || '') : getDefaultNotesForType(docType);
         document.getElementById('doc-discount').value = existing ? existing.discount || 0 : 0;
         document.getElementById('doc-tax-rate').value = existing ? existing.taxRate || 0 : num(state.profile.defaultTax);
 
@@ -1588,6 +1609,8 @@
         document.getElementById('set-phone').value = p.phone || '';
         document.getElementById('set-email').value = p.email || '';
         document.getElementById('set-address').value = p.address || '';
+        document.getElementById('set-default-invoice-notes').value = p.defaultInvoiceNotes || '';
+        document.getElementById('set-default-quote-notes').value = p.defaultQuoteNotes || '';
         document.getElementById('set-notes').value = p.footerNote || '';
         document.getElementById('set-custom-units').value = getAvailableUnits().join(', ');
         document.getElementById('set-default-unit').innerHTML = buildUnitOptionsHtml(getDefaultUnit());
@@ -1810,7 +1833,7 @@
             if (!qt) return;
             openConfirm('Convert to Invoice?', `Create invoice from ${qt.number}?`, () => {
               const numStr = `INV-${state.nextInvoiceSeq++}`;
-              state.invoices.unshift(Object.assign({}, qt, { id: 'inv_' + Date.now(), number: numStr, status: 'Unpaid', deposit: 0 }));
+              state.invoices.unshift(Object.assign({}, qt, { id: 'inv_' + Date.now(), number: numStr, status: 'Unpaid', deposit: 0, notes: qt.notes || getDefaultNotesForType('invoice') }));
               qt.status = 'Accepted';
               saveAndRender();
               switchMainTab('invoices');
@@ -1937,6 +1960,8 @@
             phone: document.getElementById('set-phone').value.trim(),
             email: document.getElementById('set-email').value.trim(),
             address: document.getElementById('set-address').value.trim(),
+            defaultInvoiceNotes: document.getElementById('set-default-invoice-notes').value.trim(),
+            defaultQuoteNotes: document.getElementById('set-default-quote-notes').value.trim(),
             footerNote: document.getElementById('set-notes').value.trim(),
             customUnits: units.length ? units : DEFAULT_UNITS.slice(),
             defaultUnit: document.getElementById('set-default-unit').value,
@@ -1946,7 +1971,7 @@
             navItemsLabel: document.getElementById('set-nav-items').value.trim() || 'Items & Prices'
           });
           saveAndRender();
-          showToast('Settings saved');
+          showToast('Settings & default notes saved');
         });
 
         document.getElementById('export-json-btn').addEventListener('click', () => {
